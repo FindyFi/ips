@@ -1,5 +1,34 @@
 # International Patient Summary as a digital credential
 
-## VCT definition
+This repository publishes SD-JWT VC Type Metadata for issuing an [International Patient Summary](https://hl7.org/fhir/uv/ips/) (HL7 FHIR IPS, ISO 27269) as an [IETF SD-JWT VC](https://datatracker.ietf.org/doc/draft-ietf-oauth-sd-jwt-vc/) (`dc+sd-jwt`) to EUDI and other OpenID4VC wallets:
 
-The `vct` definition for the IPS credential can be found at [credentials/v1/PatientSummary.json](credentials/v1/PatientSummary.json).
+```text
+https://ips.todiste.fi/credentials/1.0.0/PatientSummary.json
+```
+
+Wallets fetch the type metadata from that URL. It gives the credential's name, colours and logo, and labels for the claims in English, Finnish, Swedish, German, French, Spanish and Dutch.
+
+## Claims
+
+| Claim | Content | Selectively disclosable |
+| --- | --- | --- |
+| `fullData` | The whole IPS document (FHIR `Bundle`), mandatory | always |
+| `11450-4`, `48765-2`, `10160-0`, … | One claim per IPS section, named by the section's LOINC code: the section's title, code, narrative and the resources of its entries. Problems, allergies and medication are mandatory. | always, each section as a whole |
+| `subject` | The FHIR `Patient` resource, mandatory | always |
+| `name`, `given_name`, `family_name`, `birthdate` | The patient's name and date of birth, as in OpenID Connect and the EU PID | always |
+| `date` | When the summary was composed, mandatory | allowed |
+| `title`, `author`, `identifier`, `event`, `text` | Elements of the IPS `Composition` | allowed (`text`: always) |
+
+A holder can share the whole summary (`fullData`) or any combination of sections. A verifier that wants everything asks for the claim path `["fullData"]`.
+
+## Attestation rulebook
+
+A draft [Attestation Rulebook](rulebooks/patient-summary/0.1/rulebook-patient-summary.md) specifies the Patient Summary as an attestation type for EUDI Wallets: the claims and their disclosure rules, holder binding, the GDPR Article 9 legal basis when issuing and verifying, trust through OpenID Federation, validity, revocation and renewal. [`schema-meta.json`](rulebooks/patient-summary/0.1/schema-meta.json) is the matching record for a catalogue of attestations.
+
+## Versions
+
+A released version doesn't change. Changes are published as a new version under a new URL.
+
+| Version | `vct` | Changes |
+| --- | --- | --- |
+| 1.0.0 | `https://ips.todiste.fi/credentials/1.0.0/PatientSummary.json` | First version as SD-JWT VC Type Metadata. Replaces the earlier `v1` draft, which was an OpenID4VCI credential configuration rather than type metadata. |
