@@ -114,8 +114,8 @@ The three sections are the ones [HL7 FHIR IPS] requires. If the issuer has no in
 
 | Data Identifier | Definition | Data type | Example value |
 | --- | --- | --- | --- |
-| `vct` | The attestation type, see [section 3.2](#32-sd-jwt-vc-based-encoding). | URI | `https://ips.todiste.fi/credentials/1.0.0/PatientSummary.json` |
-| `vct#integrity` | Integrity hash of the type metadata ([W3C SRI]). | string | `sha256-ZiaHjEjXQG0cVfKu+PVifjDk1MbUPcakB5sjIsMx/04=` |
+| `vct` | The attestation type, see [section 3.2](#32-sd-jwt-vc-based-encoding). | URI | `https://ips.digicredential.eu/credentials/1.0.0/PatientSummary.json` |
+| `vct#integrity` | Integrity hash of the type metadata ([W3C SRI]). | string | `sha256-1UnXTTq22vGRIgSYJXXzo9Z2sIxxW4e95oka5X5ZquE=` |
 | `iss` | The issuer. It SHALL be the issuer's Entity Identifier in the federation of [chapter 6](#6-trust-anchors). | URI | `https://ips.hospital.example.com` |
 | `iat` | When the attestation was issued. | number (seconds since the epoch) | `1795075200` |
 
@@ -150,10 +150,10 @@ This Rulebook doesn't require the SD-JWT VC profile of [HAIP] (ARB_01b), because
 The Verifiable Credential Type is:
 
 ```text
-https://ips.todiste.fi/credentials/1.0.0/PatientSummary.json
+https://ips.digicredential.eu/credentials/1.0.0/PatientSummary.json
 ```
 
-The URL is unique by construction (ARB_05), and the [Type Metadata][VCT] it resolves to doesn't change once version 1.0.0 is released: changes are published as a new version under a new URL. The type metadata's SHA-256 integrity value is `sha256-ZiaHjEjXQG0cVfKu+PVifjDk1MbUPcakB5sjIsMx/04=`.
+The URL is unique by construction (ARB_05), and the [Type Metadata][VCT] it resolves to doesn't change once version 1.0.0 is released: changes are published as a new version under a new URL. The type metadata's SHA-256 integrity value is `sha256-1UnXTTq22vGRIgSYJXXzo9Z2sIxxW4e95oka5X5ZquE=`.
 
 Each attribute of chapter 2 is encoded as a top-level claim of the same name. Object and array attributes keep their FHIR JSON structure.
 
@@ -214,8 +214,8 @@ The claims before signing, abridged, with the claims the issuer adds when signin
 
 ```json
 {
-  "vct": "https://ips.todiste.fi/credentials/1.0.0/PatientSummary.json",
-  "vct#integrity": "sha256-ZiaHjEjXQG0cVfKu+PVifjDk1MbUPcakB5sjIsMx/04=",
+  "vct": "https://ips.digicredential.eu/credentials/1.0.0/PatientSummary.json",
+  "vct#integrity": "sha256-1UnXTTq22vGRIgSYJXXzo9Z2sIxxW4e95oka5X5ZquE=",
   "iss": "https://ips.hospital.example.com",
   "iat": 1795075200,
   "exp": 1952841600,
@@ -298,7 +298,7 @@ A Relying Party that asks for the whole summary asks for `fullData`. Two DCQL qu
   "credentials": [{
     "id": "ips",
     "format": "dc+sd-jwt",
-    "meta": { "vct_values": ["https://ips.todiste.fi/credentials/1.0.0/PatientSummary.json"] },
+    "meta": { "vct_values": ["https://ips.digicredential.eu/credentials/1.0.0/PatientSummary.json"] },
     "claims": [ { "path": ["fullData"] } ]
   }]
 }
@@ -309,7 +309,7 @@ A Relying Party that asks for the whole summary asks for `fullData`. Two DCQL qu
   "credentials": [{
     "id": "ips",
     "format": "dc+sd-jwt",
-    "meta": { "vct_values": ["https://ips.todiste.fi/credentials/1.0.0/PatientSummary.json"] },
+    "meta": { "vct_values": ["https://ips.digicredential.eu/credentials/1.0.0/PatientSummary.json"] },
     "claims": [
       { "path": ["given_name"] }, { "path": ["family_name"] }, { "path": ["birthdate"] },
       { "path": ["date"] }, { "path": ["48765-2"] }, { "path": ["10160-0"] }
@@ -441,7 +441,7 @@ This holds for wallets as generic tools. A wallet or a wallet feature that inter
 | [HL7 FHIR IPS] | [HL7 FHIR International Patient Summary Implementation Guide](https://hl7.org/fhir/uv/ips/) |
 | [ISO 27269] | ISO 27269:2021, Health informatics — International patient summary |
 | [eHN Patient Summary Guideline] | [eHealth Network, Guideline on the electronic exchange of health data under Cross-Border Directive 2011/24/EU: Patient Summary](https://health.ec.europa.eu/publications/ehn-guideline-patient-summary_en) |
-| [VCT] | [Patient Summary SD-JWT VC Type Metadata, 1.0.0](https://ips.todiste.fi/credentials/1.0.0/PatientSummary.json) |
+| [VCT] | [Patient Summary SD-JWT VC Type Metadata, 1.0.0](https://ips.digicredential.eu/credentials/1.0.0/PatientSummary.json) |
 | [SD-JWT VC] | [IETF, SD-JWT-based Verifiable Credentials](https://datatracker.ietf.org/doc/draft-ietf-oauth-sd-jwt-vc/) |
 | [HAIP] | [OpenID4VC High Assurance Interoperability Profile 1.0](https://openid.net/specs/openid4vc-high-assurance-interoperability-profile-1_0.html) |
 | [OpenID4VCI] | [OpenID for Verifiable Credential Issuance 1.0](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html) |
@@ -475,7 +475,7 @@ Questions to resolve before version 1.0:
 [EC TS11]: https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts11-interfaces-and-formats-for-catalogue-of-attributes-and-catalogue-of-schemes.md
 [HL7 FHIR IPS]: https://hl7.org/fhir/uv/ips/
 [eHN Patient Summary Guideline]: https://health.ec.europa.eu/publications/ehn-guideline-patient-summary_en
-[VCT]: https://ips.todiste.fi/credentials/1.0.0/PatientSummary.json
+[VCT]: https://ips.digicredential.eu/credentials/1.0.0/PatientSummary.json
 [SD-JWT VC]: https://datatracker.ietf.org/doc/draft-ietf-oauth-sd-jwt-vc/
 [HAIP]: https://openid.net/specs/openid4vc-high-assurance-interoperability-profile-1_0.html
 [OpenID4VCI]: https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html

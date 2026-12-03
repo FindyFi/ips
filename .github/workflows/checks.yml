@@ -1,0 +1,41 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  frozen:
+    name: Released versions are unchanged
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Compare each version with its tag
+        # A version is frozen once its tag exists. Versions are tagged with
+        # their directory name under credentials/, such as 1.0.0 (a leading
+        # v, as in v1.0.0, is also accepted).
+        run: |
+          status=0
+          for tag in $(git tag --list | grep -E '^v?[0-9]+\.[0-9]+\.[0-9]+$'); do
+            dir="credentials/${tag#v}"
+            if [ ! -d "$dir" ]; then
+              echo "::error::Tag $tag has no directory $dir"
+              status=1
+            elif ! git diff --exit-code --stat "$tag" -- "$dir"; then
+              echo "::error::$dir is frozen at tag $tag. Publish changes as a new version instead."
+              status=1
+            fi
+          done
+          exit $status
+
+  integrity:
+    name: Integrity hashes match the files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/check_integrity.py

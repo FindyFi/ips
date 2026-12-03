@@ -3,7 +3,7 @@
 This repository publishes SD-JWT VC Type Metadata for issuing an [International Patient Summary](https://hl7.org/fhir/uv/ips/) (HL7 FHIR IPS, ISO 27269) as an [IETF SD-JWT VC](https://datatracker.ietf.org/doc/draft-ietf-oauth-sd-jwt-vc/) (`dc+sd-jwt`) to EUDI and other OpenID4VC wallets:
 
 ```text
-https://ips.todiste.fi/credentials/1.0.0/PatientSummary.json
+https://ips.digicredential.eu/credentials/1.0.0/PatientSummary.json
 ```
 
 Wallets fetch the type metadata from that URL. It gives the credential's name, colours and logo, and labels for the claims in English, Finnish, Swedish, German, French, Spanish and Dutch.
@@ -27,8 +27,8 @@ A draft [Attestation Rulebook](rulebooks/patient-summary/0.1/rulebook-patient-su
 
 ## Versions
 
-A released version doesn't change. Changes are published as a new version under a new URL.
+A released version doesn't change. Changes are published as a new version under a new URL, and CI checks that each released version (git tag `1.0.0`, …, named after its directory under `credentials/`) is unchanged. CI also checks that every `#integrity` hash in the JSON files matches the file it protects (`python3 scripts/check_integrity.py`).
 
 | Version | `vct` | Changes |
 | --- | --- | --- |
-| 1.0.0 | `https://ips.todiste.fi/credentials/1.0.0/PatientSummary.json` | First version as SD-JWT VC Type Metadata. Replaces the earlier `v1` draft, which was an OpenID4VCI credential configuration rather than type metadata. |
+| 1.0.0 | `https://ips.digicredential.eu/credentials/1.0.0/PatientSummary.json` | First version as SD-JWT VC Type Metadata. |
