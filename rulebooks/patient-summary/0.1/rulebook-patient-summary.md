@@ -18,7 +18,7 @@ This Rulebook specifies the attestation type *Patient Summary*: an International
 
 An attestation of this type is issued either as a non-qualified electronic attestation of attributes (EAA) by a healthcare provider, or as an electronic attestation of attributes issued by or on behalf of a public sector body responsible for an authentic source (PuB-EAA) ([section 5.2](#52-issuing)).
 
-The [SD-JWT VC Type Metadata][VCT] published at the `vct` URL in [section 3.2](#32-sd-jwt-vc-based-encoding) carries the display information (names, colours, logo, claim labels in seven languages and a card template). The card shows the summary's title, the patient's name and date of birth and the date of the summary, but no health data, so that the card can be shown on screen without revealing any. This Rulebook adds the rules the type metadata can't express: which claims are mandatory and which must be selectively disclosable, holder binding, the legal basis for processing, trust, validity and revocation.
+The [SD-JWT VC Type Metadata][VCT] published at the `vct` URL in [section 3.2](#32-sd-jwt-vc-based-encoding) carries the display information (the credential's name and description, colours, logo, claim labels and a card template). The display information is in English only, and the labels of the section claims are the section titles of [HL7 FHIR IPS]. The summary may be read by a clinician in another country from the holder's screen, and the IPS defines its terms in English, so a clinician's understanding of the labels takes precedence over a translation into the holder's language. The card shows the summary's title, the patient's name and date of birth and the date of the summary, but no health data, so that the card can be shown on screen without revealing any. This Rulebook adds the rules the type metadata can't express: which claims are mandatory and which must be selectively disclosable, holder binding, the legal basis for processing, trust, validity and revocation.
 
 ### 1.2 Document structure
 
@@ -32,7 +32,7 @@ This document uses the capitalised key words 'SHALL', 'SHOULD' and 'MAY' as spec
 
 This document uses the terminology of the [ARF], of [HL7 FHIR IPS] and of the [GDPR]. In addition:
 
-- **IPS document:** a FHIR `Bundle` of type `document` that conforms to the IPS Bundle profile (`http://hl7.org/fhir/uv/ips/StructureDefinition/Bundle-uv-ips`). Its first entry is the IPS `Composition`.
+- **IPS document:** a FHIR `Bundle` of type `document` that conforms to the [IPS Bundle profile](https://hl7.org/fhir/uv/ips/StructureDefinition-Bundle-uv-ips.html), whose canonical URL `http://hl7.org/fhir/uv/ips/StructureDefinition/Bundle-uv-ips` an IPS document gives in `Bundle.meta.profile`. Its first entry is the IPS `Composition`.
 - **IPS section:** a `Composition.section` of the IPS document, identified by its LOINC code, such as `48765-2` for allergies and intolerances.
 - **Section claim:** an attribute of this type that carries one IPS section ([section 2.1](#21-introduction)).
 - **Healthcare provider:** a natural or legal person or entity legally providing healthcare, as in Article 3(g) of Directive 2011/24/EU.
@@ -115,7 +115,7 @@ The three sections are the ones [HL7 FHIR IPS] requires. If the issuer has no in
 | Data Identifier | Definition | Data type | Example value |
 | --- | --- | --- | --- |
 | `vct` | The attestation type, see [section 3.2](#32-sd-jwt-vc-based-encoding). | URI | `https://ips.digicredential.eu/credentials/1.0.0/PatientSummary.json` |
-| `vct#integrity` | Integrity hash of the type metadata ([W3C SRI]). | string | `sha256-1f/hWWMaiO243SuuXOekBCkVlz+38aR5RHE5m6+w7T0=` |
+| `vct#integrity` | Integrity hash of the type metadata ([W3C SRI]). | string | `sha256-fcNBiR8vLcK66yOzmkeWssM0J95IhQb7D1bzcLO9IVE=` |
 | `iss` | The issuer. It SHALL be the issuer's Entity Identifier in the federation of [chapter 6](#6-trust-anchors). | URI | `https://ips.hospital.example.com` |
 | `iat` | When the attestation was issued. | number (seconds since the epoch) | `1795075200` |
 
@@ -129,11 +129,11 @@ The three sections are the ones [HL7 FHIR IPS] requires. If the issuer has no in
 | `exp` | End of validity ([chapter 7](#7-validity-revocation-and-renewal)). | number | `1952841600` |
 | `jti` | Identifier of the attestation. | string | `urn:uuid:9b2e4c1a-7d3f-4e6b-8a5c-1f0d2e3b4c5d` |
 | `status` | Status information for revocation ([chapter 7](#7-validity-revocation-and-renewal)). Mandatory for PuB-EAA. | object | `{"status_list": {"idx": 731, "uri": "https://ips.hospital.example.com/status/1"}}` |
-| `category` | Legal category of the attestation (ARB_12, [ETSI TS 119 472-1]): `eaa:eu:non-qualified` for an EAA, or the value that specification defines for a PuB-EAA. | string | `eaa:eu:non-qualified` |
+| `category` | Legal category of the attestation (ARB_12). Only in a PuB-EAA, where it is mandatory ([section 2.7](#27-conditional-metadata)) and its value SHALL be `urn:etsi:esi:eaa:eu:pub`. A non-qualified EAA SHALL NOT contain it ([ETSI TS 119 472-1], clause 5.2.2). | string | `urn:etsi:esi:eaa:eu:pub` |
 
 ### 2.7 Conditional metadata
 
-An attestation issued as a PuB-EAA SHALL contain `status` ([chapter 7](#7-validity-revocation-and-renewal)).
+An attestation issued as a PuB-EAA SHALL contain `status` ([chapter 7](#7-validity-revocation-and-renewal)) and `category` with the value `urn:etsi:esi:eaa:eu:pub` ([ETSI TS 119 472-1], requirement PuB-EAA-5.2.2.3-02). A non-qualified EAA SHALL NOT contain `category` (requirement EAA-5.2.2.1-01).
 
 ## 3 Attestation encoding
 
@@ -153,7 +153,7 @@ The Verifiable Credential Type is:
 https://ips.digicredential.eu/credentials/1.0.0/PatientSummary.json
 ```
 
-The URL is unique by construction (ARB_05), and the [Type Metadata][VCT] it resolves to doesn't change once version 1.0.0 is released: changes are published as a new version under a new URL. The type metadata's SHA-256 integrity value is `sha256-1f/hWWMaiO243SuuXOekBCkVlz+38aR5RHE5m6+w7T0=`.
+The URL is unique by construction (ARB_05), and the [Type Metadata][VCT] it resolves to doesn't change once version 1.0.0 is released: changes are published as a new version under a new URL. The type metadata's SHA-256 integrity value is `sha256-fcNBiR8vLcK66yOzmkeWssM0J95IhQb7D1bzcLO9IVE=`.
 
 Each attribute of chapter 2 is encoded as a top-level claim of the same name. Object and array attributes keep their FHIR JSON structure.
 
@@ -204,7 +204,7 @@ Following ARB_06b, the following claim names are Private Names specific to this 
 | `event` | `event` | array of objects | `Composition.event` | MAY |
 | `11450-4`, `48765-2`, `10160-0`, `11369-6`, `30954-2`, `47519-4`, `46264-8`, `42348-3`, `104605-1`, `47420-5`, `11348-0`, `10162-6`, `81338-6`, `18776-5`, `29762-2`, `8716-3` | the LOINC code | object | IPS sections ([section 2.1](#21-introduction)) | MUST |
 | `fed` | `fed` | string | The issuer's OpenID Federation Entity Identifier, as [DIIP] uses it | MUST NOT |
-| `category` | `category` | string | [ETSI TS 119 472-1] | MUST NOT |
+| `category` | `category` | string | [ETSI TS 119 472-1]; value `urn:etsi:esi:eaa:eu:pub`, only in a PuB-EAA | MUST NOT |
 
 Issuers SHALL NOT add other claims that contain health data, because they would escape the rules of this Rulebook. Relying Parties SHALL ignore claims they don't understand.
 
@@ -215,7 +215,7 @@ The claims before signing, abridged, with the claims the issuer adds when signin
 ```json
 {
   "vct": "https://ips.digicredential.eu/credentials/1.0.0/PatientSummary.json",
-  "vct#integrity": "sha256-1f/hWWMaiO243SuuXOekBCkVlz+38aR5RHE5m6+w7T0=",
+  "vct#integrity": "sha256-fcNBiR8vLcK66yOzmkeWssM0J95IhQb7D1bzcLO9IVE=",
   "iss": "https://ips.hospital.example.com",
   "iat": 1795075200,
   "exp": 1952841600,
@@ -321,6 +321,8 @@ An attestation of this type is a snapshot of what the issuer's records held on t
 - SHALL NOT conclude that the patient has no condition, allergy or medication of a kind because a section claim is absent. A section may be absent because the holder didn't disclose it, because the issuer had no data, or because the patient's records are kept by another healthcare provider. Only a section that explicitly says so (for example "no known allergies") means that nothing was known, and only to the author.
 - SHOULD, when making clinical decisions, confirm critical information with the patient or from another source when possible.
 
+A summary that the holder only shows on the screen of their device, without presenting it over [OpenID4VP], gives the viewer no proof of its authenticity or integrity: anyone can show a screen that looks like a Patient Summary. In an emergency, acting on such a summary can still be better than having no information, but its content is then the holder's statement, not the issuer's attestation.
+
 ## 5 Legal basis and roles
 
 Health data is a special category of personal data under Article 9 of the [GDPR]. Each party that processes an attestation of this type needs both a lawful basis under Article 6 and a condition under Article 9(2). This chapter names the ones that this Rulebook relies on. **It is a draft for legal review, not legal advice; national law can add conditions or restrictions (Article 9(4)).**
@@ -408,7 +410,7 @@ Under Regulation (EU) 2017/745 on medical devices ([MDR]), software is a medical
 
 A wallet is built as a generic tool, like an e-mail client or a web browser. It stores any attestations, shows them according to the issuer's type metadata, and presents them when the holder chooses. It doesn't know the meaning of the health data and doesn't analyse it: it renders the labels and values the issuer gives, and passes the IPS document on unchanged. Its manufacturer has no medical intended purpose for it.
 
-This holds for wallets as generic tools. A wallet or a wallet feature that interprets the summary, such as one that warns about drug interactions, computes doses or translates diagnoses, can have a medical purpose and be a medical device, and its manufacturer is responsible for its qualification. Likewise, software that its manufacturer intends specifically for patients to access their electronic health data can be an EHR system under Article 2(2)(k) of the [EHDS Regulation] ([Annex A](#annex-a-open-issues), item 4).
+This holds for wallets as generic tools. A wallet or a wallet feature that interprets the summary, such as one that warns about drug interactions, computes doses or translates diagnoses, can have a medical purpose and be a medical device, and its manufacturer is responsible for its qualification. Likewise, software that its manufacturer intends specifically for patients to access their electronic health data can be an EHR system under Article 2(2)(k) of the [EHDS Regulation] ([Annex A](#annex-a-open-issues), item 3).
 
 ## 9 Compliance
 
@@ -432,7 +434,7 @@ This holds for wallets as generic tools. A wallet or a wallet feature that inter
 | [MDR] | [Regulation (EU) 2017/745 on medical devices](https://eur-lex.europa.eu/eli/reg/2017/745/oj/eng) |
 | [MDCG 2019-11] | [MDCG 2019-11, Guidance on qualification and classification of software in Regulation (EU) 2017/745 and Regulation (EU) 2017/746](https://health.ec.europa.eu/medical-devices-sector/new-regulations/guidance-mdcg-endorsed-documents-and-other-guidance_en) |
 | [EC TS11] | [EC TS11, Specification of interfaces and formats for the catalogue of attributes and the catalogue of attestations](https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts11-interfaces-and-formats-for-catalogue-of-attributes-and-catalogue-of-schemes.md) |
-| [ETSI TS 119 472-1] | ETSI TS 119 472-1, Profiles for Electronic Attestation of Attributes; Part 1: General requirements |
+| [ETSI TS 119 472-1] | [ETSI TS 119 472-1 V1.2.1 (2026-02), Electronic Signatures and Trust Infrastructures (ESI); Profiles for Electronic Attestation of Attributes; Part 1: General requirements](https://www.etsi.org/deliver/etsi_ts/119400_119499/11947201/01.02.01_60/ts_11947201v010201p.pdf) |
 | [HL7 FHIR IPS] | [HL7 FHIR International Patient Summary Implementation Guide](https://hl7.org/fhir/uv/ips/) |
 | [FHIR JSON] | [HL7 FHIR R4, JSON Representation of Resources](https://hl7.org/fhir/R4/json.html) |
 | [ISO 27269] | ISO 27269:2021, Health informatics — International patient summary |
@@ -456,10 +458,8 @@ Questions to resolve before version 1.0:
 
 1. **Trust anchor.** `https://findy.trustregistry.eu` is a placeholder. Version 1.0 names the federation's real trust anchor, in this Rulebook and in `schema-meta.json`. It also decides whether issuers are recognised with a trust mark (for example "healthcare provider" or "issues on behalf of healthcare providers"), so that a Relying Party can check [section 5.2](#52-issuing) mechanically.
 2. **Legal review.** [Chapter 5](#5-legal-basis-and-roles) needs review by data protection lawyers, in particular the processor role of entities that issue on behalf of healthcare providers, the PuB-EAA conditions of Article 45f, and the explicit consent of non-healthcare Relying Parties.
-3. **`category` for PuB-EAA.** The value of `category` for a PuB-EAA is to be taken from [ETSI TS 119 472-1].
-4. **EHR systems.** Whether a generic wallet that holds attestations of this type can be considered an EHR system under the [EHDS Regulation], whose definition depends on the manufacturer's intended purpose, should be confirmed with the Commission's guidance once available.
-5. **IPS version and EHDS format.** The Rulebook should name the IPS version (and FHIR release) that issuers use, and align with the European electronic health record exchange format once it is adopted.
-6. **Translations.** The claim labels in the type metadata should be reviewed by clinicians for each language.
+3. **EHR systems.** Whether a generic wallet that holds attestations of this type can be considered an EHR system under the [EHDS Regulation], whose definition depends on the manufacturer's intended purpose, should be confirmed with the Commission's guidance once available.
+4. **IPS version and EHDS format.** The Rulebook should name the IPS version (and FHIR release) that issuers use, and align with the European electronic health record exchange format once it is adopted.
 
 [ARF]: https://eudi.dev/latest/
 [Topic 12]: https://eudi.dev/latest/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/
@@ -468,6 +468,7 @@ Questions to resolve before version 1.0:
 [GDPR]: https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng
 [MDR]: https://eur-lex.europa.eu/eli/reg/2017/745/oj/eng
 [MDCG 2019-11]: https://health.ec.europa.eu/medical-devices-sector/new-regulations/guidance-mdcg-endorsed-documents-and-other-guidance_en
+[ETSI TS 119 472-1]: https://www.etsi.org/deliver/etsi_ts/119400_119499/11947201/01.02.01_60/ts_11947201v010201p.pdf
 [EC TS11]: https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts11-interfaces-and-formats-for-catalogue-of-attributes-and-catalogue-of-schemes.md
 [HL7 FHIR IPS]: https://hl7.org/fhir/uv/ips/
 [FHIR JSON]: https://hl7.org/fhir/R4/json.html

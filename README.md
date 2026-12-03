@@ -6,7 +6,7 @@ This repository publishes SD-JWT VC Type Metadata for issuing an [International 
 https://ips.digicredential.eu/credentials/1.0.0/PatientSummary.json
 ```
 
-Wallets fetch the type metadata from that URL. It gives the credential's name, colours and logo, labels for the claims in English, Finnish, Swedish, German, French, Spanish and Dutch, and an [SVG card template](#card-template).
+Wallets fetch the type metadata from that URL. It gives the credential's name and description, colours, a logo, claim labels and an [SVG card template](#card-template). They are in English only, and the claim labels are the IPS section titles, so that a clinician in any country can read them on the holder's screen. The file is [`credentials/1.0.0/PatientSummary.json`](credentials/1.0.0/PatientSummary.json).
 
 ## Claims
 
@@ -44,4 +44,4 @@ A released version doesn't change. Changes are published as a new version under 
 
 | Version | `vct` | Changes |
 | --- | --- | --- |
-| 1.0.0 | `https://ips.digicredential.eu/credentials/1.0.0/PatientSummary.json` | First version as SD-JWT VC Type Metadata. |
+| 1.0.0 | [`https://ips.digicredential.eu/credentials/1.0.0/PatientSummary.json`](credentials/1.0.0/PatientSummary.json) | First version as SD-JWT VC Type Metadata. |
