@@ -18,7 +18,7 @@ This Rulebook specifies the attestation type *Patient Summary*: an International
 
 An attestation of this type is issued either as a non-qualified electronic attestation of attributes (EAA) by a healthcare provider, or as an electronic attestation of attributes issued by or on behalf of a public sector body responsible for an authentic source (PuB-EAA) ([section 5.2](#52-issuing)).
 
-The [SD-JWT VC Type Metadata][VCT] published at the `vct` URL in [section 3.2](#32-sd-jwt-vc-based-encoding) carries the display information (names, colours, logo and claim labels in seven languages). This Rulebook adds the rules the type metadata can't express: which claims are mandatory and which must be selectively disclosable, holder binding, the legal basis for processing, trust, validity and revocation.
+The [SD-JWT VC Type Metadata][VCT] published at the `vct` URL in [section 3.2](#32-sd-jwt-vc-based-encoding) carries the display information (names, colours, logo, claim labels in seven languages and a card template). The card shows the summary's title, the patient's name and date of birth and the date of the summary, but no health data, so that the card can be shown on screen without revealing any. This Rulebook adds the rules the type metadata can't express: which claims are mandatory and which must be selectively disclosable, holder binding, the legal basis for processing, trust, validity and revocation.
 
 ### 1.2 Document structure
 
@@ -115,7 +115,7 @@ The three sections are the ones [HL7 FHIR IPS] requires. If the issuer has no in
 | Data Identifier | Definition | Data type | Example value |
 | --- | --- | --- | --- |
 | `vct` | The attestation type, see [section 3.2](#32-sd-jwt-vc-based-encoding). | URI | `https://ips.digicredential.eu/credentials/1.0.0/PatientSummary.json` |
-| `vct#integrity` | Integrity hash of the type metadata ([W3C SRI]). | string | `sha256-1UnXTTq22vGRIgSYJXXzo9Z2sIxxW4e95oka5X5ZquE=` |
+| `vct#integrity` | Integrity hash of the type metadata ([W3C SRI]). | string | `sha256-KTQsW+ZExZ55iAJUs/4tdlXMZ3KDFuMiN+S0n2yLLVM=` |
 | `iss` | The issuer. It SHALL be the issuer's Entity Identifier in the federation of [chapter 6](#6-trust-anchors). | URI | `https://ips.hospital.example.com` |
 | `iat` | When the attestation was issued. | number (seconds since the epoch) | `1795075200` |
 
@@ -153,7 +153,7 @@ The Verifiable Credential Type is:
 https://ips.digicredential.eu/credentials/1.0.0/PatientSummary.json
 ```
 
-The URL is unique by construction (ARB_05), and the [Type Metadata][VCT] it resolves to doesn't change once version 1.0.0 is released: changes are published as a new version under a new URL. The type metadata's SHA-256 integrity value is `sha256-1UnXTTq22vGRIgSYJXXzo9Z2sIxxW4e95oka5X5ZquE=`.
+The URL is unique by construction (ARB_05), and the [Type Metadata][VCT] it resolves to doesn't change once version 1.0.0 is released: changes are published as a new version under a new URL. The type metadata's SHA-256 integrity value is `sha256-KTQsW+ZExZ55iAJUs/4tdlXMZ3KDFuMiN+S0n2yLLVM=`.
 
 Each attribute of chapter 2 is encoded as a top-level claim of the same name. Object and array attributes keep their FHIR JSON structure.
 
@@ -215,7 +215,7 @@ The claims before signing, abridged, with the claims the issuer adds when signin
 ```json
 {
   "vct": "https://ips.digicredential.eu/credentials/1.0.0/PatientSummary.json",
-  "vct#integrity": "sha256-1UnXTTq22vGRIgSYJXXzo9Z2sIxxW4e95oka5X5ZquE=",
+  "vct#integrity": "sha256-KTQsW+ZExZ55iAJUs/4tdlXMZ3KDFuMiN+S0n2yLLVM=",
   "iss": "https://ips.hospital.example.com",
   "iat": 1795075200,
   "exp": 1952841600,

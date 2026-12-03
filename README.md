@@ -6,7 +6,7 @@ This repository publishes SD-JWT VC Type Metadata for issuing an [International 
 https://ips.digicredential.eu/credentials/1.0.0/PatientSummary.json
 ```
 
-Wallets fetch the type metadata from that URL. It gives the credential's name, colours and logo, and labels for the claims in English, Finnish, Swedish, German, French, Spanish and Dutch.
+Wallets fetch the type metadata from that URL. It gives the credential's name, colours and logo, labels for the claims in English, Finnish, Swedish, German, French, Spanish and Dutch, and an [SVG card template](#card-template).
 
 ## Claims
 
@@ -20,6 +20,19 @@ Wallets fetch the type metadata from that URL. It gives the credential's name, c
 | `title`, `author`, `identifier`, `event`, `text` | Elements of the IPS `Composition` | allowed (`text`: always) |
 
 A holder can share the whole summary (`fullData`) or any combination of sections. A verifier that wants everything asks for the claim path `["fullData"]`.
+
+## Card template
+
+Wallets that support SVG templates show the summary as a card drawn from [`templates/svg/PatientSummary_1.0.0.svg`](templates/svg/PatientSummary_1.0.0.svg). The card shows no health data, so it can be shown on screen without revealing any. It has no fixed text, so one file serves every language. The wallet fills in these claims:
+
+| Placeholder | Claim |
+| --- | --- |
+| <code>&#123;&#123;title&#125;&#125;</code> | `title` |
+| <code>&#123;&#123;given_name&#125;&#125;</code> <code>&#123;&#123;family_name&#125;&#125;</code> | `given_name`, `family_name` |
+| <code>&#123;&#123;birthdate&#125;&#125;</code> | `birthdate` |
+| <code>&#123;&#123;date&#125;&#125;</code> | `date` (only the date part is shown) |
+
+Long titles and names wrap onto two lines in wallets that render HTML inside SVG (`foreignObject`). Other wallets show each on one line, cut off at the edge of the card. The IPS logo is embedded in the template, because SD-JWT VC allows placeholders only in text, and wallets may not load external images.
 
 ## Attestation rulebook
 

@@ -13,18 +13,22 @@ jobs:
         with:
           fetch-depth: 0
       - name: Compare each version with its tag
-        # A version is frozen once its tag exists. Versions are tagged with
-        # their directory name under credentials/, such as 1.0.0 (a leading
-        # v, as in v1.0.0, is also accepted).
+        # A version is frozen once its tag exists: its type metadata and its
+        # card template, if it has its own. Versions are tagged with their
+        # directory name under credentials/, such as 1.0.0 (a leading v, as
+        # in v1.0.0, is also accepted).
         run: |
           status=0
           for tag in $(git tag --list | grep -E '^v?[0-9]+\.[0-9]+\.[0-9]+$'); do
             dir="credentials/${tag#v}"
+            svg="templates/svg/PatientSummary_${tag#v}.svg"
+            paths="$dir"
+            [ -e "$svg" ] && paths="$paths $svg"
             if [ ! -d "$dir" ]; then
               echo "::error::Tag $tag has no directory $dir"
               status=1
-            elif ! git diff --exit-code --stat "$tag" -- "$dir"; then
-              echo "::error::$dir is frozen at tag $tag. Publish changes as a new version instead."
+            elif ! git diff --exit-code --stat "$tag" -- $paths; then
+              echo "::error::$paths are frozen at tag $tag. Publish changes as a new version instead."
               status=1
             fi
           done
