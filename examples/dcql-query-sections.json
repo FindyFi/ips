@@ -1,0 +1,45 @@
+{
+  "credentials": [
+    {
+      "id": "ips",
+      "format": "dc+sd-jwt",
+      "meta": {
+        "vct_values": [
+          "https://ips.digicredential.eu/credentials/1.0.0/PatientSummary.json"
+        ]
+      },
+      "claims": [
+        {
+          "path": [
+            "given_name"
+          ]
+        },
+        {
+          "path": [
+            "family_name"
+          ]
+        },
+        {
+          "path": [
+            "birthdate"
+          ]
+        },
+        {
+          "path": [
+            "date"
+          ]
+        },
+        {
+          "path": [
+            "48765-2"
+          ]
+        },
+        {
+          "path": [
+            "10160-0"
+          ]
+        }
+      ]
+    }
+  ]
+}

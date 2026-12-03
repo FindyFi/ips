@@ -1,0 +1,32 @@
+{
+  "iss": "https://ips.hospital.example.com",
+  "iat": 1795075200,
+  "vct": "https://ips.digicredential.eu/credentials/1.0.0/PatientSummary.json",
+  "vct#integrity": "sha256-fcNBiR8vLcK66yOzmkeWssM0J95IhQb7D1bzcLO9IVE=",
+  "exp": 1952841600,
+  "status": {
+    "status_list": {
+      "idx": 731,
+      "uri": "https://ips.hospital.example.com/status/1"
+    }
+  },
+  "_sd": [
+    "5kOESbQ1jUGcS1Xgr_3RClcd7kkiKxFelUcj_yw0LHQ",
+    "9MBz7NsmNqxCiT7vSoDDQrXJwHdXCO48Hq5cMxKXsN0",
+    "9hHdRfVvAXBLVaCoAzkDxfnbbGE4ZnE8KL95fp9g7AQ",
+    "A6MTnGtCiq8_bz4dO3gOY5LD_9Mu3oYxyYaeV6Y4T4Y",
+    "Ezh728ySNb16m_uAeyWSTCj1IJsuNnTLcA9PpJcDsUI",
+    "J6fpmSzqzjM8KF4T1dRP5Y6jTYZVqCEeqEBxsvMlPbw",
+    "RGcVoorSYrZUBerCAJ_DC1dnlNJKCD5lBLUoIFr6UwM",
+    "Rhh0Ci2UG6FA4FZjGqJzWOPUlNMkGT3NZk5sDPwS5mQ",
+    "agHXie1qr_RoNsMMBc9fep-JpPrUrmjZ-P-z-vr8S8I",
+    "c9mPeCR6rGV3qTEZnSVSo1n8GwkOEW8eERSqwUJO2jE",
+    "h9DvhqfAjmFcSLhs-DQJw-Jg6sEL5JiK1iPq6r0pA4c",
+    "ms-LQL_uO2IyJxEGaOJvmzp38ebx3w_AQspnTYSv8Cg",
+    "qqfo4wsF2oyI8SoEMggP4wPxFGiQcwAJCyjlxffox6c",
+    "wHlTyztBSHCjAgqhwO8zMVFYdvXgrGt5tp05z83N9o8",
+    "wlSTnzBB9CuHdDY1iAVKhvWzqeBgWGgb_II0CbcLfaI",
+    "zOo5ILf3faQNStPHloytTQmRctd2SUr5ABjJnUr1MBY"
+  ],
+  "_sd_alg": "sha-256"
+}

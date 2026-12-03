@@ -69,7 +69,7 @@ References between resources keep the `fullUrl` values of the IPS document, so a
 | --- | --- | --- | --- |
 | `fullData` | The whole IPS document, serialised as JSON ([FHIR JSON]) in UTF-8. Parsed, it SHALL be a FHIR `Bundle` that conforms to the IPS Bundle profile. | string | `"{\"resourceType\":\"Bundle\",\"type\":\"document\",…}"` |
 | `subject` | The patient the summary is about (`Composition.subject`, resolved), serialised as JSON ([FHIR JSON]) in UTF-8. Parsed, it SHALL be the FHIR `Patient` resource of `fullData`. | string | `"{\"resourceType\":\"Patient\",\"name\":[{\"family\":\"Example\",\"given\":[\"Alexandra\",\"Maria\"]}],\"birthDate\":\"1984-03-14\",…}"` |
-| `date` | When the summary was composed (`Composition.date`). | FHIR dateTime | `2026-11-20T09:30:00+02:00` |
+| `date` | When the summary was composed (`Composition.date`). | FHIR dateTime | `2026-11-19T09:30:00+02:00` |
 | `11450-4` | IPS Problems section. | section claim | `{"title": "Problems", "code": {…}, "text": {…}, "entry": [{"resourceType": "Condition", …}]}` |
 | `48765-2` | IPS Allergies and Intolerances section. | section claim | `{"title": "Allergies and Intolerances", …}` |
 | `10160-0` | IPS Medication Summary section. | section claim | `{"title": "Medication Summary", …}` |
@@ -87,7 +87,7 @@ The three sections are the ones [HL7 FHIR IPS] requires. If the issuer has no in
 | `title` | Title of the summary (`Composition.title`). | string | `International Patient Summary` |
 | `author` | Who authored the summary (`Composition.author`, resolved). | array of Resource (`Practitioner`, `PractitionerRole`, `Organization` or `Device`) | `[{"resourceType": "Organization", "name": "Example Hospital"}]` |
 | `identifier` | Version-independent identifier of the summary (`Composition.identifier`, or `Bundle.identifier` if the Composition has none). | Identifier | `{"system": "urn:ietf:rfc:3986", "value": "urn:uuid:…"}` |
-| `event` | The care being documented (`Composition.event`). | array of objects | `[{"code": [{"coding": [{"system": "http://terminology.hl7.org/CodeSystem/v3-ActClass", "code": "PCPR"}]}], "period": {"end": "2026-11-20"}}]` |
+| `event` | The care being documented (`Composition.event`). | array of objects | `[{"code": [{"coding": [{"system": "http://terminology.hl7.org/CodeSystem/v3-ActClass", "code": "PCPR"}]}], "period": {"end": "2026-11-19"}}]` |
 | `text` | The narrative of the Composition (`Composition.text`). | Narrative | `{"status": "generated", "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">…</div>"}` |
 | `11369-6` | IPS Immunizations section. | section claim | |
 | `30954-2` | IPS Results section. | section claim | |
@@ -210,7 +210,7 @@ Issuers SHALL NOT add other claims that contain health data, because they would 
 
 #### Example
 
-The claims before signing, abridged, with the claims the issuer adds when signing:
+The repository's [example IPS document](../../../examples/fhir/ips-bundle.json) is converted to the [claims before signing](../../../examples/sd-jwt-vc/patient-summary-claims.json) by [`generate_examples.py`](../../../scripts/generate_examples.py), which follows the rules of chapter 2, and [`patient-summary.sd-jwt`](../../../examples/sd-jwt-vc/patient-summary.sd-jwt) is the issued SD-JWT VC. In the example, every claim except `iss`, `iat`, `exp`, `vct`, `vct#integrity` and `status` is selectively disclosable, and the attestation isn't bound to a holder key. The claims before signing, abridged, with the claims the issuer adds when signing:
 
 ```json
 {
@@ -226,7 +226,7 @@ The claims before signing, abridged, with the claims the issuer adds when signin
   "birthdate": "1984-03-14",
   "subject": "{\"resourceType\":\"Patient\",\"id\":\"pat-1\",\"name\":[{\"use\":\"official\",\"family\":\"Example\",\"given\":[\"Alexandra\",\"Maria\"]}],\"birthDate\":\"1984-03-14\"}",
   "title": "International Patient Summary",
-  "date": "2026-11-20T09:30:00+02:00",
+  "date": "2026-11-19T09:30:00+02:00",
   "author": [{ "resourceType": "Organization", "name": "Example Hospital" }],
   "48765-2": {
     "title": "Allergies and Intolerances",

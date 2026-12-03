@@ -1,0 +1,412 @@
+[
+  {
+    "digest": "J6fpmSzqzjM8KF4T1dRP5Y6jTYZVqCEeqEBxsvMlPbw",
+    "disclosure": "WyIxTXdpWFZHMWk0WkdkRTNrcG5lT0RnIiwibmFtZSIsIkFsZXhhbmRyYSBNYXJpYSBFeGFtcGxlIl0",
+    "contents": [
+      "1MwiXVG1i4ZGdE3kpneODg",
+      "name",
+      "Alexandra Maria Example"
+    ]
+  },
+  {
+    "digest": "Ezh728ySNb16m_uAeyWSTCj1IJsuNnTLcA9PpJcDsUI",
+    "disclosure": "WyJUdkJOTldTWnNEZmp0ZkJEeDlrSmdRIiwiZ2l2ZW5fbmFtZSIsIkFsZXhhbmRyYSBNYXJpYSJd",
+    "contents": [
+      "TvBNNWSZsDfjtfBDx9kJgQ",
+      "given_name",
+      "Alexandra Maria"
+    ]
+  },
+  {
+    "digest": "h9DvhqfAjmFcSLhs-DQJw-Jg6sEL5JiK1iPq6r0pA4c",
+    "disclosure": "WyJLN3F4TTFJYzZiZ0Q3aHVJUGJPUVdRIiwiZmFtaWx5X25hbWUiLCJFeGFtcGxlIl0",
+    "contents": [
+      "K7qxM1Ic6bgD7huIPbOQWQ",
+      "family_name",
+      "Example"
+    ]
+  },
+  {
+    "digest": "wlSTnzBB9CuHdDY1iAVKhvWzqeBgWGgb_II0CbcLfaI",
+    "disclosure": "WyJzblMzb2oyRWsyMnV4WFEzbk1rbTVBIiwiYmlydGhkYXRlIiwiMTk4NC0wMy0xNCJd",
+    "contents": [
+      "snS3oj2Ek22uxXQ3nMkm5A",
+      "birthdate",
+      "1984-03-14"
+    ]
+  },
+  {
+    "digest": "wHlTyztBSHCjAgqhwO8zMVFYdvXgrGt5tp05z83N9o8",
+    "disclosure": "WyJfM0NISGNvRWdLTHlQd1BDcmlWZU5BIiwic3ViamVjdCIsIntcInJlc291cmNlVHlwZVwiOlwiUGF0aWVudFwiLFwiaWRcIjpcInBhdC0xXCIsXCJ0ZXh0XCI6e1wic3RhdHVzXCI6XCJnZW5lcmF0ZWRcIixcImRpdlwiOlwiPGRpdiB4bWxucz1cXFwiaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbFxcXCI-QWxleGFuZHJhIE1hcmlhIEV4YW1wbGUsIGJvcm4gMTk4NC0wMy0xNDwvZGl2PlwifSxcImlkZW50aWZpZXJcIjpbe1wic3lzdGVtXCI6XCJ1cm46b2lkOjEuMi4yNDYuMjFcIixcInZhbHVlXCI6XCIxNDAzODQtOTk4QVwifV0sXCJuYW1lXCI6W3tcInVzZVwiOlwib2ZmaWNpYWxcIixcImZhbWlseVwiOlwiRXhhbXBsZVwiLFwiZ2l2ZW5cIjpbXCJBbGV4YW5kcmFcIixcIk1hcmlhXCJdfV0sXCJnZW5kZXJcIjpcImZlbWFsZVwiLFwiYmlydGhEYXRlXCI6XCIxOTg0LTAzLTE0XCIsXCJjb21tdW5pY2F0aW9uXCI6W3tcImxhbmd1YWdlXCI6e1wiY29kaW5nXCI6W3tcInN5c3RlbVwiOlwidXJuOmlldGY6YmNwOjQ3XCIsXCJjb2RlXCI6XCJmaVwifV19fV19Il0",
+    "contents": [
+      "_3CHHcoEgKLyPwPCriVeNA",
+      "subject",
+      "{\"resourceType\":\"Patient\",\"id\":\"pat-1\",\"text\":{\"status\":\"generated\",\"div\":\"<div xmlns=\\\"http://www.w3.org/1999/xhtml\\\">Alexandra Maria Example, born 1984-03-14</div>\"},\"identifier\":[{\"system\":\"urn:oid:1.2.246.21\",\"value\":\"140384-998A\"}],\"name\":[{\"use\":\"official\",\"family\":\"Example\",\"given\":[\"Alexandra\",\"Maria\"]}],\"gender\":\"female\",\"birthDate\":\"1984-03-14\",\"communication\":[{\"language\":{\"coding\":[{\"system\":\"urn:ietf:bcp:47\",\"code\":\"fi\"}]}}]}"
+    ]
+  },
+  {
+    "digest": "5kOESbQ1jUGcS1Xgr_3RClcd7kkiKxFelUcj_yw0LHQ",
+    "disclosure": "WyJmMU1tZXFrUUtaZEJxSGduSl8tcEF3IiwidGl0bGUiLCJJbnRlcm5hdGlvbmFsIFBhdGllbnQgU3VtbWFyeSJd",
+    "contents": [
+      "f1MmeqkQKZdBqHgnJ_-pAw",
+      "title",
+      "International Patient Summary"
+    ]
+  },
+  {
+    "digest": "9MBz7NsmNqxCiT7vSoDDQrXJwHdXCO48Hq5cMxKXsN0",
+    "disclosure": "WyJHeVI2b25kUk5heEhpUklqa3RyME9RIiwiZGF0ZSIsIjIwMjYtMTEtMTlUMDk6MzA6MDArMDI6MDAiXQ",
+    "contents": [
+      "GyR6ondRNaxHiRIjktr0OQ",
+      "date",
+      "2026-11-19T09:30:00+02:00"
+    ]
+  },
+  {
+    "digest": "A6MTnGtCiq8_bz4dO3gOY5LD_9Mu3oYxyYaeV6Y4T4Y",
+    "disclosure": "WyJ2RlFOd1N5MlNNb0xYRWwtNGhNX0R3IiwiYXV0aG9yIixbeyJyZXNvdXJjZVR5cGUiOiJPcmdhbml6YXRpb24iLCJpZCI6Im9yZy0xIiwibmFtZSI6IkV4YW1wbGUgSG9zcGl0YWwiLCJpZGVudGlmaWVyIjpbeyJzeXN0ZW0iOiJ1cm46aWV0ZjpyZmM6Mzk4NiIsInZhbHVlIjoiaHR0cHM6Ly9pcHMuaG9zcGl0YWwuZXhhbXBsZS5jb20ifV0sImFkZHJlc3MiOlt7ImNpdHkiOiJIZWxzaW5raSIsImNvdW50cnkiOiJGSSJ9XX1dXQ",
+    "contents": [
+      "vFQNwSy2SMoLXEl-4hM_Dw",
+      "author",
+      [
+        {
+          "resourceType": "Organization",
+          "id": "org-1",
+          "name": "Example Hospital",
+          "identifier": [
+            {
+              "system": "urn:ietf:rfc:3986",
+              "value": "https://ips.hospital.example.com"
+            }
+          ],
+          "address": [
+            {
+              "city": "Helsinki",
+              "country": "FI"
+            }
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "digest": "9hHdRfVvAXBLVaCoAzkDxfnbbGE4ZnE8KL95fp9g7AQ",
+    "disclosure": "WyJEUEhFak5MT2oxeXhIM1laWjliOGZnIiwiaWRlbnRpZmllciIseyJzeXN0ZW0iOiJ1cm46aWV0ZjpyZmM6Mzk4NiIsInZhbHVlIjoidXJuOnV1aWQ6M2I1ZDdmOWEtMWMyZS00ZjZhLThiMGQtMmM0ZTZhOGIwZDc5In1d",
+    "contents": [
+      "DPHEjNLOj1yxH3YZZ9b8fg",
+      "identifier",
+      {
+        "system": "urn:ietf:rfc:3986",
+        "value": "urn:uuid:3b5d7f9a-1c2e-4f6a-8b0d-2c4e6a8b0d79"
+      }
+    ]
+  },
+  {
+    "digest": "agHXie1qr_RoNsMMBc9fep-JpPrUrmjZ-P-z-vr8S8I",
+    "disclosure": "WyIta3BFdFdQMlpfbGIyelZzdWxzeG9BIiwiZXZlbnQiLFt7ImNvZGUiOlt7ImNvZGluZyI6W3sic3lzdGVtIjoiaHR0cDovL3Rlcm1pbm9sb2d5LmhsNy5vcmcvQ29kZVN5c3RlbS92My1BY3RDbGFzcyIsImNvZGUiOiJQQ1BSIn1dfV0sInBlcmlvZCI6eyJlbmQiOiIyMDI2LTExLTE5In19XV0",
+    "contents": [
+      "-kpEtWP2Z_lb2zVsulsxoA",
+      "event",
+      [
+        {
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-ActClass",
+                  "code": "PCPR"
+                }
+              ]
+            }
+          ],
+          "period": {
+            "end": "2026-11-19"
+          }
+        }
+      ]
+    ]
+  },
+  {
+    "digest": "ms-LQL_uO2IyJxEGaOJvmzp38ebx3w_AQspnTYSv8Cg",
+    "disclosure": "WyJDbWJiSUdYdGd4QTBXdE5jM2hBY3d3IiwidGV4dCIseyJzdGF0dXMiOiJnZW5lcmF0ZWQiLCJkaXYiOiI8ZGl2IHhtbG5zPVwiaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbFwiPjxoMT5JbnRlcm5hdGlvbmFsIFBhdGllbnQgU3VtbWFyeTwvaDE-PHA-QWxleGFuZHJhIE1hcmlhIEV4YW1wbGUsIGJvcm4gMTk4NC0wMy0xNC4gUHJvYmxlbXM6IGh5cGVydGVuc2lvbi4gQWxsZXJnaWVzOiBwZW5pY2lsbGluIChhbmFwaHlsYXhpcykuIE1lZGljYXRpb246IGFtbG9kaXBpbmUgNSBtZyBvbmNlIGRhaWx5LiBJbW11bml6YXRpb25zOiBpbmZsdWVuemEgMjAyNS0xMC0xNS48L3A-PC9kaXY-In1d",
+    "contents": [
+      "CmbbIGXtgxA0WtNc3hAcww",
+      "text",
+      {
+        "status": "generated",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><h1>International Patient Summary</h1><p>Alexandra Maria Example, born 1984-03-14. Problems: hypertension. Allergies: penicillin (anaphylaxis). Medication: amlodipine 5 mg once daily. Immunizations: influenza 2025-10-15.</p></div>"
+      }
+    ]
+  },
+  {
+    "digest": "zOo5ILf3faQNStPHloytTQmRctd2SUr5ABjJnUr1MBY",
+    "disclosure": "WyJsNGh4MTVYcFBaN25tckh6LUx4dHVRIiwiMTE0NTAtNCIseyJ0aXRsZSI6IlByb2JsZW1zIiwiY29kZSI6eyJjb2RpbmciOlt7InN5c3RlbSI6Imh0dHA6Ly9sb2luYy5vcmciLCJjb2RlIjoiMTE0NTAtNCIsImRpc3BsYXkiOiJQcm9ibGVtIGxpc3QgLSBSZXBvcnRlZCJ9XX0sInRleHQiOnsic3RhdHVzIjoiZ2VuZXJhdGVkIiwiZGl2IjoiPGRpdiB4bWxucz1cImh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWxcIj48dWw-PGxpPkh5cGVydGVuc2lvbiAoc2luY2UgMjAxOS0wNS0wMik8L2xpPjwvdWw-PC9kaXY-In0sImVudHJ5IjpbeyJyZXNvdXJjZVR5cGUiOiJDb25kaXRpb24iLCJpZCI6ImNvbmQtMSIsImNsaW5pY2FsU3RhdHVzIjp7ImNvZGluZyI6W3sic3lzdGVtIjoiaHR0cDovL3Rlcm1pbm9sb2d5LmhsNy5vcmcvQ29kZVN5c3RlbS9jb25kaXRpb24tY2xpbmljYWwiLCJjb2RlIjoiYWN0aXZlIn1dfSwiY2F0ZWdvcnkiOlt7ImNvZGluZyI6W3sic3lzdGVtIjoiaHR0cDovL2xvaW5jLm9yZyIsImNvZGUiOiI3NTMyNi05IiwiZGlzcGxheSI6IlByb2JsZW0ifV19XSwiY29kZSI6eyJjb2RpbmciOlt7InN5c3RlbSI6Imh0dHA6Ly9zbm9tZWQuaW5mby9zY3QiLCJjb2RlIjoiMzgzNDEwMDMiLCJkaXNwbGF5IjoiSHlwZXJ0ZW5zaXZlIGRpc29yZGVyLCBzeXN0ZW1pYyBhcnRlcmlhbCJ9XX0sInN1YmplY3QiOnsicmVmZXJlbmNlIjoidXJuOnV1aWQ6NWYwYzNiMmEtOGQ0MS00ZTZmLTlhMjctYzFlM2I1ZDdmOTAxIn0sIm9uc2V0RGF0ZVRpbWUiOiIyMDE5LTA1LTAyIn1dfV0",
+    "contents": [
+      "l4hx15XpPZ7nmrHz-LxtuQ",
+      "11450-4",
+      {
+        "title": "Problems",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "11450-4",
+              "display": "Problem list - Reported"
+            }
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><ul><li>Hypertension (since 2019-05-02)</li></ul></div>"
+        },
+        "entry": [
+          {
+            "resourceType": "Condition",
+            "id": "cond-1",
+            "clinicalStatus": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                  "code": "active"
+                }
+              ]
+            },
+            "category": [
+              {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "75326-9",
+                    "display": "Problem"
+                  }
+                ]
+              }
+            ],
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "38341003",
+                  "display": "Hypertensive disorder, systemic arterial"
+                }
+              ]
+            },
+            "subject": {
+              "reference": "urn:uuid:5f0c3b2a-8d41-4e6f-9a27-c1e3b5d7f901"
+            },
+            "onsetDateTime": "2019-05-02"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "digest": "Rhh0Ci2UG6FA4FZjGqJzWOPUlNMkGT3NZk5sDPwS5mQ",
+    "disclosure": "WyJuckJUTV9IM2J5ZWtPLTk3R0l5NF9nIiwiNDg3NjUtMiIseyJ0aXRsZSI6IkFsbGVyZ2llcyBhbmQgSW50b2xlcmFuY2VzIiwiY29kZSI6eyJjb2RpbmciOlt7InN5c3RlbSI6Imh0dHA6Ly9sb2luYy5vcmciLCJjb2RlIjoiNDg3NjUtMiIsImRpc3BsYXkiOiJBbGxlcmdpZXMgYW5kIGFkdmVyc2UgcmVhY3Rpb25zIERvY3VtZW50In1dfSwidGV4dCI6eyJzdGF0dXMiOiJnZW5lcmF0ZWQiLCJkaXYiOiI8ZGl2IHhtbG5zPVwiaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbFwiPjx1bD48bGk-UGVuaWNpbGxpbjogYW5hcGh5bGF4aXMgKGhpZ2ggY3JpdGljYWxpdHkpPC9saT48L3VsPjwvZGl2PiJ9LCJlbnRyeSI6W3sicmVzb3VyY2VUeXBlIjoiQWxsZXJneUludG9sZXJhbmNlIiwiaWQiOiJhbGxlcmd5LTEiLCJjbGluaWNhbFN0YXR1cyI6eyJjb2RpbmciOlt7InN5c3RlbSI6Imh0dHA6Ly90ZXJtaW5vbG9neS5obDcub3JnL0NvZGVTeXN0ZW0vYWxsZXJneWludG9sZXJhbmNlLWNsaW5pY2FsIiwiY29kZSI6ImFjdGl2ZSJ9XX0sInZlcmlmaWNhdGlvblN0YXR1cyI6eyJjb2RpbmciOlt7InN5c3RlbSI6Imh0dHA6Ly90ZXJtaW5vbG9neS5obDcub3JnL0NvZGVTeXN0ZW0vYWxsZXJneWludG9sZXJhbmNlLXZlcmlmaWNhdGlvbiIsImNvZGUiOiJjb25maXJtZWQifV19LCJ0eXBlIjoiYWxsZXJneSIsImNhdGVnb3J5IjpbIm1lZGljYXRpb24iXSwiY3JpdGljYWxpdHkiOiJoaWdoIiwiY29kZSI6eyJjb2RpbmciOlt7InN5c3RlbSI6Imh0dHA6Ly9zbm9tZWQuaW5mby9zY3QiLCJjb2RlIjoiNzY0MTQ2MDA3IiwiZGlzcGxheSI6IlBlbmljaWxsaW4ifV19LCJwYXRpZW50Ijp7InJlZmVyZW5jZSI6InVybjp1dWlkOjVmMGMzYjJhLThkNDEtNGU2Zi05YTI3LWMxZTNiNWQ3ZjkwMSJ9LCJyZWFjdGlvbiI6W3sibWFuaWZlc3RhdGlvbiI6W3siY29kaW5nIjpbeyJzeXN0ZW0iOiJodHRwOi8vc25vbWVkLmluZm8vc2N0IiwiY29kZSI6IjM5NTc5MDAxIiwiZGlzcGxheSI6IkFuYXBoeWxheGlzIn1dfV0sInNldmVyaXR5Ijoic2V2ZXJlIn1dfV19XQ",
+    "contents": [
+      "nrBTM_H3byekO-97GIy4_g",
+      "48765-2",
+      {
+        "title": "Allergies and Intolerances",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "48765-2",
+              "display": "Allergies and adverse reactions Document"
+            }
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><ul><li>Penicillin: anaphylaxis (high criticality)</li></ul></div>"
+        },
+        "entry": [
+          {
+            "resourceType": "AllergyIntolerance",
+            "id": "allergy-1",
+            "clinicalStatus": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+                  "code": "active"
+                }
+              ]
+            },
+            "verificationStatus": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+                  "code": "confirmed"
+                }
+              ]
+            },
+            "type": "allergy",
+            "category": [
+              "medication"
+            ],
+            "criticality": "high",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "764146007",
+                  "display": "Penicillin"
+                }
+              ]
+            },
+            "patient": {
+              "reference": "urn:uuid:5f0c3b2a-8d41-4e6f-9a27-c1e3b5d7f901"
+            },
+            "reaction": [
+              {
+                "manifestation": [
+                  {
+                    "coding": [
+                      {
+                        "system": "http://snomed.info/sct",
+                        "code": "39579001",
+                        "display": "Anaphylaxis"
+                      }
+                    ]
+                  }
+                ],
+                "severity": "severe"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "digest": "qqfo4wsF2oyI8SoEMggP4wPxFGiQcwAJCyjlxffox6c",
+    "disclosure": "WyJRU1B0M281azM0M1dPc1dyUmZlSUF3IiwiMTAxNjAtMCIseyJ0aXRsZSI6Ik1lZGljYXRpb24gU3VtbWFyeSIsImNvZGUiOnsiY29kaW5nIjpbeyJzeXN0ZW0iOiJodHRwOi8vbG9pbmMub3JnIiwiY29kZSI6IjEwMTYwLTAiLCJkaXNwbGF5IjoiSGlzdG9yeSBvZiBNZWRpY2F0aW9uIHVzZSBOYXJyYXRpdmUifV19LCJ0ZXh0Ijp7InN0YXR1cyI6ImdlbmVyYXRlZCIsImRpdiI6IjxkaXYgeG1sbnM9XCJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sXCI-PHVsPjxsaT5BbWxvZGlwaW5lIDUgbWcgdGFibGV0LCA1IG1nIG9uY2UgZGFpbHkgKHNpbmNlIDIwMTktMDUtMTApPC9saT48L3VsPjwvZGl2PiJ9LCJlbnRyeSI6W3sicmVzb3VyY2VUeXBlIjoiTWVkaWNhdGlvblN0YXRlbWVudCIsImlkIjoibWVkc3RhdC0xIiwic3RhdHVzIjoiYWN0aXZlIiwibWVkaWNhdGlvblJlZmVyZW5jZSI6eyJyZWZlcmVuY2UiOiJ1cm46dXVpZDo0YTZjOGUwYi0zZDVmLTRiN2EtOWMxZS02ZjhhMGMyZTRiNTcifSwic3ViamVjdCI6eyJyZWZlcmVuY2UiOiJ1cm46dXVpZDo1ZjBjM2IyYS04ZDQxLTRlNmYtOWEyNy1jMWUzYjVkN2Y5MDEifSwiZWZmZWN0aXZlUGVyaW9kIjp7InN0YXJ0IjoiMjAxOS0wNS0xMCJ9LCJkb3NhZ2UiOlt7InRleHQiOiI1IG1nIG9uY2UgZGFpbHkiLCJ0aW1pbmciOnsicmVwZWF0Ijp7ImZyZXF1ZW5jeSI6MSwicGVyaW9kIjoxLCJwZXJpb2RVbml0IjoiZCJ9fSwiZG9zZUFuZFJhdGUiOlt7ImRvc2VRdWFudGl0eSI6eyJ2YWx1ZSI6NSwidW5pdCI6Im1nIiwic3lzdGVtIjoiaHR0cDovL3VuaXRzb2ZtZWFzdXJlLm9yZyIsImNvZGUiOiJtZyJ9fV19XX0seyJyZXNvdXJjZVR5cGUiOiJNZWRpY2F0aW9uIiwiaWQiOiJtZWQtMSIsImNvZGUiOnsiY29kaW5nIjpbeyJzeXN0ZW0iOiJodHRwOi8vd3d3Lndob2NjLm5vL2F0YyIsImNvZGUiOiJDMDhDQTAxIiwiZGlzcGxheSI6ImFtbG9kaXBpbmUifV0sInRleHQiOiJBbWxvZGlwaW5lIDUgbWcgdGFibGV0In19XX1d",
+    "contents": [
+      "QSPt3o5k343WOsWrRfeIAw",
+      "10160-0",
+      {
+        "title": "Medication Summary",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "10160-0",
+              "display": "History of Medication use Narrative"
+            }
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><ul><li>Amlodipine 5 mg tablet, 5 mg once daily (since 2019-05-10)</li></ul></div>"
+        },
+        "entry": [
+          {
+            "resourceType": "MedicationStatement",
+            "id": "medstat-1",
+            "status": "active",
+            "medicationReference": {
+              "reference": "urn:uuid:4a6c8e0b-3d5f-4b7a-9c1e-6f8a0c2e4b57"
+            },
+            "subject": {
+              "reference": "urn:uuid:5f0c3b2a-8d41-4e6f-9a27-c1e3b5d7f901"
+            },
+            "effectivePeriod": {
+              "start": "2019-05-10"
+            },
+            "dosage": [
+              {
+                "text": "5 mg once daily",
+                "timing": {
+                  "repeat": {
+                    "frequency": 1,
+                    "period": 1,
+                    "periodUnit": "d"
+                  }
+                },
+                "doseAndRate": [
+                  {
+                    "doseQuantity": {
+                      "value": 5,
+                      "unit": "mg",
+                      "system": "http://unitsofmeasure.org",
+                      "code": "mg"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "resourceType": "Medication",
+            "id": "med-1",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://www.whocc.no/atc",
+                  "code": "C08CA01",
+                  "display": "amlodipine"
+                }
+              ],
+              "text": "Amlodipine 5 mg tablet"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "digest": "c9mPeCR6rGV3qTEZnSVSo1n8GwkOEW8eERSqwUJO2jE",
+    "disclosure": "WyJwR2lsdF9MM2x4N0YyX0l6bzJoNVRnIiwiMTEzNjktNiIseyJ0aXRsZSI6IkltbXVuaXphdGlvbnMiLCJjb2RlIjp7ImNvZGluZyI6W3sic3lzdGVtIjoiaHR0cDovL2xvaW5jLm9yZyIsImNvZGUiOiIxMTM2OS02IiwiZGlzcGxheSI6Ikhpc3Rvcnkgb2YgSW1tdW5pemF0aW9uIE5hcnJhdGl2ZSJ9XX0sInRleHQiOnsic3RhdHVzIjoiZ2VuZXJhdGVkIiwiZGl2IjoiPGRpdiB4bWxucz1cImh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWxcIj48dWw-PGxpPkluZmx1ZW56YSB2YWNjaW5lLCAyMDI1LTEwLTE1PC9saT48L3VsPjwvZGl2PiJ9LCJlbnRyeSI6W3sicmVzb3VyY2VUeXBlIjoiSW1tdW5pemF0aW9uIiwiaWQiOiJpbW0tMSIsInN0YXR1cyI6ImNvbXBsZXRlZCIsInZhY2NpbmVDb2RlIjp7ImNvZGluZyI6W3sic3lzdGVtIjoiaHR0cDovL3d3dy53aG9jYy5uby9hdGMiLCJjb2RlIjoiSjA3QkIwMiIsImRpc3BsYXkiOiJpbmZsdWVuemEsIGluYWN0aXZhdGVkLCBzcGxpdCB2aXJ1cyBvciBzdXJmYWNlIGFudGlnZW4ifV0sInRleHQiOiJJbmZsdWVuemEgdmFjY2luZSJ9LCJwYXRpZW50Ijp7InJlZmVyZW5jZSI6InVybjp1dWlkOjVmMGMzYjJhLThkNDEtNGU2Zi05YTI3LWMxZTNiNWQ3ZjkwMSJ9LCJvY2N1cnJlbmNlRGF0ZVRpbWUiOiIyMDI1LTEwLTE1In1dfV0",
+    "contents": [
+      "pGilt_L3lx7F2_Izo2h5Tg",
+      "11369-6",
+      {
+        "title": "Immunizations",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "11369-6",
+              "display": "History of Immunization Narrative"
+            }
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><ul><li>Influenza vaccine, 2025-10-15</li></ul></div>"
+        },
+        "entry": [
+          {
+            "resourceType": "Immunization",
+            "id": "imm-1",
+            "status": "completed",
+            "vaccineCode": {
+              "coding": [
+                {
+                  "system": "http://www.whocc.no/atc",
+                  "code": "J07BB02",
+                  "display": "influenza, inactivated, split virus or surface antigen"
+                }
+              ],
+              "text": "Influenza vaccine"
+            },
+            "patient": {
+              "reference": "urn:uuid:5f0c3b2a-8d41-4e6f-9a27-c1e3b5d7f901"
+            },
+            "occurrenceDateTime": "2025-10-15"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "digest": "RGcVoorSYrZUBerCAJ_DC1dnlNJKCD5lBLUoIFr6UwM",
+    "disclosure": "WyJ2aGdMR01sMzVRZ0Y3S3YyT0hSZXNBIiwiZnVsbERhdGEiLCJ7XCJyZXNvdXJjZVR5cGVcIjpcIkJ1bmRsZVwiLFwiaWRcIjpcImlwcy1leGFtcGxlLTFcIixcIm1ldGFcIjp7XCJwcm9maWxlXCI6W1wiaHR0cDovL2hsNy5vcmcvZmhpci91di9pcHMvU3RydWN0dXJlRGVmaW5pdGlvbi9CdW5kbGUtdXYtaXBzXCJdfSxcImlkZW50aWZpZXJcIjp7XCJzeXN0ZW1cIjpcInVybjppZXRmOnJmYzozOTg2XCIsXCJ2YWx1ZVwiOlwidXJuOnV1aWQ6OGUwYTJjNGQtNmY4Yi00YTFjLTllM2QtNWI3ZjlhMWMzZTgwXCJ9LFwidHlwZVwiOlwiZG9jdW1lbnRcIixcInRpbWVzdGFtcFwiOlwiMjAyNi0xMS0xOVQwOTozMDowMCswMjowMFwiLFwiZW50cnlcIjpbe1wiZnVsbFVybFwiOlwidXJuOnV1aWQ6YzRlOGEyZjYtMWIzZC00YTVjLTllN2YtMmQ0YjZjOGEwZTEzXCIsXCJyZXNvdXJjZVwiOntcInJlc291cmNlVHlwZVwiOlwiQ29tcG9zaXRpb25cIixcImlkXCI6XCJjb21wLTFcIixcInRleHRcIjp7XCJzdGF0dXNcIjpcImdlbmVyYXRlZFwiLFwiZGl2XCI6XCI8ZGl2IHhtbG5zPVxcXCJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sXFxcIj48aDE-SW50ZXJuYXRpb25hbCBQYXRpZW50IFN1bW1hcnk8L2gxPjxwPkFsZXhhbmRyYSBNYXJpYSBFeGFtcGxlLCBib3JuIDE5ODQtMDMtMTQuIFByb2JsZW1zOiBoeXBlcnRlbnNpb24uIEFsbGVyZ2llczogcGVuaWNpbGxpbiAoYW5hcGh5bGF4aXMpLiBNZWRpY2F0aW9uOiBhbWxvZGlwaW5lIDUgbWcgb25jZSBkYWlseS4gSW1tdW5pemF0aW9uczogaW5mbHVlbnphIDIwMjUtMTAtMTUuPC9wPjwvZGl2PlwifSxcImlkZW50aWZpZXJcIjp7XCJzeXN0ZW1cIjpcInVybjppZXRmOnJmYzozOTg2XCIsXCJ2YWx1ZVwiOlwidXJuOnV1aWQ6M2I1ZDdmOWEtMWMyZS00ZjZhLThiMGQtMmM0ZTZhOGIwZDc5XCJ9LFwic3RhdHVzXCI6XCJmaW5hbFwiLFwidHlwZVwiOntcImNvZGluZ1wiOlt7XCJzeXN0ZW1cIjpcImh0dHA6Ly9sb2luYy5vcmdcIixcImNvZGVcIjpcIjYwNTkxLTVcIixcImRpc3BsYXlcIjpcIlBhdGllbnQgc3VtbWFyeSBEb2N1bWVudFwifV19LFwic3ViamVjdFwiOntcInJlZmVyZW5jZVwiOlwidXJuOnV1aWQ6NWYwYzNiMmEtOGQ0MS00ZTZmLTlhMjctYzFlM2I1ZDdmOTAxXCJ9LFwiZGF0ZVwiOlwiMjAyNi0xMS0xOVQwOTozMDowMCswMjowMFwiLFwiYXV0aG9yXCI6W3tcInJlZmVyZW5jZVwiOlwidXJuOnV1aWQ6MGE3ZTljNDEtMmI2ZC00ZjgzLWE1YzEtN2Q5ZTNmMmI2YTQ4XCJ9XSxcInRpdGxlXCI6XCJJbnRlcm5hdGlvbmFsIFBhdGllbnQgU3VtbWFyeVwiLFwiY3VzdG9kaWFuXCI6e1wicmVmZXJlbmNlXCI6XCJ1cm46dXVpZDowYTdlOWM0MS0yYjZkLTRmODMtYTVjMS03ZDllM2YyYjZhNDhcIn0sXCJldmVudFwiOlt7XCJjb2RlXCI6W3tcImNvZGluZ1wiOlt7XCJzeXN0ZW1cIjpcImh0dHA6Ly90ZXJtaW5vbG9neS5obDcub3JnL0NvZGVTeXN0ZW0vdjMtQWN0Q2xhc3NcIixcImNvZGVcIjpcIlBDUFJcIn1dfV0sXCJwZXJpb2RcIjp7XCJlbmRcIjpcIjIwMjYtMTEtMTlcIn19XSxcInNlY3Rpb25cIjpbe1widGl0bGVcIjpcIlByb2JsZW1zXCIsXCJjb2RlXCI6e1wiY29kaW5nXCI6W3tcInN5c3RlbVwiOlwiaHR0cDovL2xvaW5jLm9yZ1wiLFwiY29kZVwiOlwiMTE0NTAtNFwiLFwiZGlzcGxheVwiOlwiUHJvYmxlbSBsaXN0IC0gUmVwb3J0ZWRcIn1dfSxcInRleHRcIjp7XCJzdGF0dXNcIjpcImdlbmVyYXRlZFwiLFwiZGl2XCI6XCI8ZGl2IHhtbG5zPVxcXCJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sXFxcIj48dWw-PGxpPkh5cGVydGVuc2lvbiAoc2luY2UgMjAxOS0wNS0wMik8L2xpPjwvdWw-PC9kaXY-XCJ9LFwiZW50cnlcIjpbe1wicmVmZXJlbmNlXCI6XCJ1cm46dXVpZDo3YjFkM2Y1YS05YzJlLTRiNmQtOGEwZi0zZTVjN2E5YjFkMjRcIn1dfSx7XCJ0aXRsZVwiOlwiQWxsZXJnaWVzIGFuZCBJbnRvbGVyYW5jZXNcIixcImNvZGVcIjp7XCJjb2RpbmdcIjpbe1wic3lzdGVtXCI6XCJodHRwOi8vbG9pbmMub3JnXCIsXCJjb2RlXCI6XCI0ODc2NS0yXCIsXCJkaXNwbGF5XCI6XCJBbGxlcmdpZXMgYW5kIGFkdmVyc2UgcmVhY3Rpb25zIERvY3VtZW50XCJ9XX0sXCJ0ZXh0XCI6e1wic3RhdHVzXCI6XCJnZW5lcmF0ZWRcIixcImRpdlwiOlwiPGRpdiB4bWxucz1cXFwiaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbFxcXCI-PHVsPjxsaT5QZW5pY2lsbGluOiBhbmFwaHlsYXhpcyAoaGlnaCBjcml0aWNhbGl0eSk8L2xpPjwvdWw-PC9kaXY-XCJ9LFwiZW50cnlcIjpbe1wicmVmZXJlbmNlXCI6XCJ1cm46dXVpZDoyZTRhNmM4Yi0wZDFmLTRlM2EtYjVjNy05ZjFiM2Q1ZTdhMzVcIn1dfSx7XCJ0aXRsZVwiOlwiTWVkaWNhdGlvbiBTdW1tYXJ5XCIsXCJjb2RlXCI6e1wiY29kaW5nXCI6W3tcInN5c3RlbVwiOlwiaHR0cDovL2xvaW5jLm9yZ1wiLFwiY29kZVwiOlwiMTAxNjAtMFwiLFwiZGlzcGxheVwiOlwiSGlzdG9yeSBvZiBNZWRpY2F0aW9uIHVzZSBOYXJyYXRpdmVcIn1dfSxcInRleHRcIjp7XCJzdGF0dXNcIjpcImdlbmVyYXRlZFwiLFwiZGl2XCI6XCI8ZGl2IHhtbG5zPVxcXCJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sXFxcIj48dWw-PGxpPkFtbG9kaXBpbmUgNSBtZyB0YWJsZXQsIDUgbWcgb25jZSBkYWlseSAoc2luY2UgMjAxOS0wNS0xMCk8L2xpPjwvdWw-PC9kaXY-XCJ9LFwiZW50cnlcIjpbe1wicmVmZXJlbmNlXCI6XCJ1cm46dXVpZDo5ZDNmNWI3Yy0yYTRlLTRjNmItOGQwYS01ZTdmOWIxYzNkNDZcIn1dfSx7XCJ0aXRsZVwiOlwiSW1tdW5pemF0aW9uc1wiLFwiY29kZVwiOntcImNvZGluZ1wiOlt7XCJzeXN0ZW1cIjpcImh0dHA6Ly9sb2luYy5vcmdcIixcImNvZGVcIjpcIjExMzY5LTZcIixcImRpc3BsYXlcIjpcIkhpc3Rvcnkgb2YgSW1tdW5pemF0aW9uIE5hcnJhdGl2ZVwifV19LFwidGV4dFwiOntcInN0YXR1c1wiOlwiZ2VuZXJhdGVkXCIsXCJkaXZcIjpcIjxkaXYgeG1sbnM9XFxcImh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWxcXFwiPjx1bD48bGk-SW5mbHVlbnphIHZhY2NpbmUsIDIwMjUtMTAtMTU8L2xpPjwvdWw-PC9kaXY-XCJ9LFwiZW50cnlcIjpbe1wicmVmZXJlbmNlXCI6XCJ1cm46dXVpZDo2YzhlMGEyZC01ZjdiLTRkOWMtYTFlMy04YjBjMmU0YTZkNjhcIn1dfV19fSx7XCJmdWxsVXJsXCI6XCJ1cm46dXVpZDo1ZjBjM2IyYS04ZDQxLTRlNmYtOWEyNy1jMWUzYjVkN2Y5MDFcIixcInJlc291cmNlXCI6e1wicmVzb3VyY2VUeXBlXCI6XCJQYXRpZW50XCIsXCJpZFwiOlwicGF0LTFcIixcInRleHRcIjp7XCJzdGF0dXNcIjpcImdlbmVyYXRlZFwiLFwiZGl2XCI6XCI8ZGl2IHhtbG5zPVxcXCJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sXFxcIj5BbGV4YW5kcmEgTWFyaWEgRXhhbXBsZSwgYm9ybiAxOTg0LTAzLTE0PC9kaXY-XCJ9LFwiaWRlbnRpZmllclwiOlt7XCJzeXN0ZW1cIjpcInVybjpvaWQ6MS4yLjI0Ni4yMVwiLFwidmFsdWVcIjpcIjE0MDM4NC05OThBXCJ9XSxcIm5hbWVcIjpbe1widXNlXCI6XCJvZmZpY2lhbFwiLFwiZmFtaWx5XCI6XCJFeGFtcGxlXCIsXCJnaXZlblwiOltcIkFsZXhhbmRyYVwiLFwiTWFyaWFcIl19XSxcImdlbmRlclwiOlwiZmVtYWxlXCIsXCJiaXJ0aERhdGVcIjpcIjE5ODQtMDMtMTRcIixcImNvbW11bmljYXRpb25cIjpbe1wibGFuZ3VhZ2VcIjp7XCJjb2RpbmdcIjpbe1wic3lzdGVtXCI6XCJ1cm46aWV0ZjpiY3A6NDdcIixcImNvZGVcIjpcImZpXCJ9XX19XX19LHtcImZ1bGxVcmxcIjpcInVybjp1dWlkOjBhN2U5YzQxLTJiNmQtNGY4My1hNWMxLTdkOWUzZjJiNmE0OFwiLFwicmVzb3VyY2VcIjp7XCJyZXNvdXJjZVR5cGVcIjpcIk9yZ2FuaXphdGlvblwiLFwiaWRcIjpcIm9yZy0xXCIsXCJuYW1lXCI6XCJFeGFtcGxlIEhvc3BpdGFsXCIsXCJpZGVudGlmaWVyXCI6W3tcInN5c3RlbVwiOlwidXJuOmlldGY6cmZjOjM5ODZcIixcInZhbHVlXCI6XCJodHRwczovL2lwcy5ob3NwaXRhbC5leGFtcGxlLmNvbVwifV0sXCJhZGRyZXNzXCI6W3tcImNpdHlcIjpcIkhlbHNpbmtpXCIsXCJjb3VudHJ5XCI6XCJGSVwifV19fSx7XCJmdWxsVXJsXCI6XCJ1cm46dXVpZDo3YjFkM2Y1YS05YzJlLTRiNmQtOGEwZi0zZTVjN2E5YjFkMjRcIixcInJlc291cmNlXCI6e1wicmVzb3VyY2VUeXBlXCI6XCJDb25kaXRpb25cIixcImlkXCI6XCJjb25kLTFcIixcImNsaW5pY2FsU3RhdHVzXCI6e1wiY29kaW5nXCI6W3tcInN5c3RlbVwiOlwiaHR0cDovL3Rlcm1pbm9sb2d5LmhsNy5vcmcvQ29kZVN5c3RlbS9jb25kaXRpb24tY2xpbmljYWxcIixcImNvZGVcIjpcImFjdGl2ZVwifV19LFwiY2F0ZWdvcnlcIjpbe1wiY29kaW5nXCI6W3tcInN5c3RlbVwiOlwiaHR0cDovL2xvaW5jLm9yZ1wiLFwiY29kZVwiOlwiNzUzMjYtOVwiLFwiZGlzcGxheVwiOlwiUHJvYmxlbVwifV19XSxcImNvZGVcIjp7XCJjb2RpbmdcIjpbe1wic3lzdGVtXCI6XCJodHRwOi8vc25vbWVkLmluZm8vc2N0XCIsXCJjb2RlXCI6XCIzODM0MTAwM1wiLFwiZGlzcGxheVwiOlwiSHlwZXJ0ZW5zaXZlIGRpc29yZGVyLCBzeXN0ZW1pYyBhcnRlcmlhbFwifV19LFwic3ViamVjdFwiOntcInJlZmVyZW5jZVwiOlwidXJuOnV1aWQ6NWYwYzNiMmEtOGQ0MS00ZTZmLTlhMjctYzFlM2I1ZDdmOTAxXCJ9LFwib25zZXREYXRlVGltZVwiOlwiMjAxOS0wNS0wMlwifX0se1wiZnVsbFVybFwiOlwidXJuOnV1aWQ6MmU0YTZjOGItMGQxZi00ZTNhLWI1YzctOWYxYjNkNWU3YTM1XCIsXCJyZXNvdXJjZVwiOntcInJlc291cmNlVHlwZVwiOlwiQWxsZXJneUludG9sZXJhbmNlXCIsXCJpZFwiOlwiYWxsZXJneS0xXCIsXCJjbGluaWNhbFN0YXR1c1wiOntcImNvZGluZ1wiOlt7XCJzeXN0ZW1cIjpcImh0dHA6Ly90ZXJtaW5vbG9neS5obDcub3JnL0NvZGVTeXN0ZW0vYWxsZXJneWludG9sZXJhbmNlLWNsaW5pY2FsXCIsXCJjb2RlXCI6XCJhY3RpdmVcIn1dfSxcInZlcmlmaWNhdGlvblN0YXR1c1wiOntcImNvZGluZ1wiOlt7XCJzeXN0ZW1cIjpcImh0dHA6Ly90ZXJtaW5vbG9neS5obDcub3JnL0NvZGVTeXN0ZW0vYWxsZXJneWludG9sZXJhbmNlLXZlcmlmaWNhdGlvblwiLFwiY29kZVwiOlwiY29uZmlybWVkXCJ9XX0sXCJ0eXBlXCI6XCJhbGxlcmd5XCIsXCJjYXRlZ29yeVwiOltcIm1lZGljYXRpb25cIl0sXCJjcml0aWNhbGl0eVwiOlwiaGlnaFwiLFwiY29kZVwiOntcImNvZGluZ1wiOlt7XCJzeXN0ZW1cIjpcImh0dHA6Ly9zbm9tZWQuaW5mby9zY3RcIixcImNvZGVcIjpcIjc2NDE0NjAwN1wiLFwiZGlzcGxheVwiOlwiUGVuaWNpbGxpblwifV19LFwicGF0aWVudFwiOntcInJlZmVyZW5jZVwiOlwidXJuOnV1aWQ6NWYwYzNiMmEtOGQ0MS00ZTZmLTlhMjctYzFlM2I1ZDdmOTAxXCJ9LFwicmVhY3Rpb25cIjpbe1wibWFuaWZlc3RhdGlvblwiOlt7XCJjb2RpbmdcIjpbe1wic3lzdGVtXCI6XCJodHRwOi8vc25vbWVkLmluZm8vc2N0XCIsXCJjb2RlXCI6XCIzOTU3OTAwMVwiLFwiZGlzcGxheVwiOlwiQW5hcGh5bGF4aXNcIn1dfV0sXCJzZXZlcml0eVwiOlwic2V2ZXJlXCJ9XX19LHtcImZ1bGxVcmxcIjpcInVybjp1dWlkOjlkM2Y1YjdjLTJhNGUtNGM2Yi04ZDBhLTVlN2Y5YjFjM2Q0NlwiLFwicmVzb3VyY2VcIjp7XCJyZXNvdXJjZVR5cGVcIjpcIk1lZGljYXRpb25TdGF0ZW1lbnRcIixcImlkXCI6XCJtZWRzdGF0LTFcIixcInN0YXR1c1wiOlwiYWN0aXZlXCIsXCJtZWRpY2F0aW9uUmVmZXJlbmNlXCI6e1wicmVmZXJlbmNlXCI6XCJ1cm46dXVpZDo0YTZjOGUwYi0zZDVmLTRiN2EtOWMxZS02ZjhhMGMyZTRiNTdcIn0sXCJzdWJqZWN0XCI6e1wicmVmZXJlbmNlXCI6XCJ1cm46dXVpZDo1ZjBjM2IyYS04ZDQxLTRlNmYtOWEyNy1jMWUzYjVkN2Y5MDFcIn0sXCJlZmZlY3RpdmVQZXJpb2RcIjp7XCJzdGFydFwiOlwiMjAxOS0wNS0xMFwifSxcImRvc2FnZVwiOlt7XCJ0ZXh0XCI6XCI1IG1nIG9uY2UgZGFpbHlcIixcInRpbWluZ1wiOntcInJlcGVhdFwiOntcImZyZXF1ZW5jeVwiOjEsXCJwZXJpb2RcIjoxLFwicGVyaW9kVW5pdFwiOlwiZFwifX0sXCJkb3NlQW5kUmF0ZVwiOlt7XCJkb3NlUXVhbnRpdHlcIjp7XCJ2YWx1ZVwiOjUsXCJ1bml0XCI6XCJtZ1wiLFwic3lzdGVtXCI6XCJodHRwOi8vdW5pdHNvZm1lYXN1cmUub3JnXCIsXCJjb2RlXCI6XCJtZ1wifX1dfV19fSx7XCJmdWxsVXJsXCI6XCJ1cm46dXVpZDo0YTZjOGUwYi0zZDVmLTRiN2EtOWMxZS02ZjhhMGMyZTRiNTdcIixcInJlc291cmNlXCI6e1wicmVzb3VyY2VUeXBlXCI6XCJNZWRpY2F0aW9uXCIsXCJpZFwiOlwibWVkLTFcIixcImNvZGVcIjp7XCJjb2RpbmdcIjpbe1wic3lzdGVtXCI6XCJodHRwOi8vd3d3Lndob2NjLm5vL2F0Y1wiLFwiY29kZVwiOlwiQzA4Q0EwMVwiLFwiZGlzcGxheVwiOlwiYW1sb2RpcGluZVwifV0sXCJ0ZXh0XCI6XCJBbWxvZGlwaW5lIDUgbWcgdGFibGV0XCJ9fX0se1wiZnVsbFVybFwiOlwidXJuOnV1aWQ6NmM4ZTBhMmQtNWY3Yi00ZDljLWExZTMtOGIwYzJlNGE2ZDY4XCIsXCJyZXNvdXJjZVwiOntcInJlc291cmNlVHlwZVwiOlwiSW1tdW5pemF0aW9uXCIsXCJpZFwiOlwiaW1tLTFcIixcInN0YXR1c1wiOlwiY29tcGxldGVkXCIsXCJ2YWNjaW5lQ29kZVwiOntcImNvZGluZ1wiOlt7XCJzeXN0ZW1cIjpcImh0dHA6Ly93d3cud2hvY2Mubm8vYXRjXCIsXCJjb2RlXCI6XCJKMDdCQjAyXCIsXCJkaXNwbGF5XCI6XCJpbmZsdWVuemEsIGluYWN0aXZhdGVkLCBzcGxpdCB2aXJ1cyBvciBzdXJmYWNlIGFudGlnZW5cIn1dLFwidGV4dFwiOlwiSW5mbHVlbnphIHZhY2NpbmVcIn0sXCJwYXRpZW50XCI6e1wicmVmZXJlbmNlXCI6XCJ1cm46dXVpZDo1ZjBjM2IyYS04ZDQxLTRlNmYtOWEyNy1jMWUzYjVkN2Y5MDFcIn0sXCJvY2N1cnJlbmNlRGF0ZVRpbWVcIjpcIjIwMjUtMTAtMTVcIn19XX0iXQ",
+    "contents": [
+      "vhgLGMl35QgF7Kv2OHResA",
+      "fullData",
+      "{\"resourceType\":\"Bundle\",\"id\":\"ips-example-1\",\"meta\":{\"profile\":[\"http://hl7.org/fhir/uv/ips/StructureDefinition/Bundle-uv-ips\"]},\"identifier\":{\"system\":\"urn:ietf:rfc:3986\",\"value\":\"urn:uuid:8e0a2c4d-6f8b-4a1c-9e3d-5b7f9a1c3e80\"},\"type\":\"document\",\"timestamp\":\"2026-11-19T09:30:00+02:00\",\"entry\":[{\"fullUrl\":\"urn:uuid:c4e8a2f6-1b3d-4a5c-9e7f-2d4b6c8a0e13\",\"resource\":{\"resourceType\":\"Composition\",\"id\":\"comp-1\",\"text\":{\"status\":\"generated\",\"div\":\"<div xmlns=\\\"http://www.w3.org/1999/xhtml\\\"><h1>International Patient Summary</h1><p>Alexandra Maria Example, born 1984-03-14. Problems: hypertension. Allergies: penicillin (anaphylaxis). Medication: amlodipine 5 mg once daily. Immunizations: influenza 2025-10-15.</p></div>\"},\"identifier\":{\"system\":\"urn:ietf:rfc:3986\",\"value\":\"urn:uuid:3b5d7f9a-1c2e-4f6a-8b0d-2c4e6a8b0d79\"},\"status\":\"final\",\"type\":{\"coding\":[{\"system\":\"http://loinc.org\",\"code\":\"60591-5\",\"display\":\"Patient summary Document\"}]},\"subject\":{\"reference\":\"urn:uuid:5f0c3b2a-8d41-4e6f-9a27-c1e3b5d7f901\"},\"date\":\"2026-11-19T09:30:00+02:00\",\"author\":[{\"reference\":\"urn:uuid:0a7e9c41-2b6d-4f83-a5c1-7d9e3f2b6a48\"}],\"title\":\"International Patient Summary\",\"custodian\":{\"reference\":\"urn:uuid:0a7e9c41-2b6d-4f83-a5c1-7d9e3f2b6a48\"},\"event\":[{\"code\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v3-ActClass\",\"code\":\"PCPR\"}]}],\"period\":{\"end\":\"2026-11-19\"}}],\"section\":[{\"title\":\"Problems\",\"code\":{\"coding\":[{\"system\":\"http://loinc.org\",\"code\":\"11450-4\",\"display\":\"Problem list - Reported\"}]},\"text\":{\"status\":\"generated\",\"div\":\"<div xmlns=\\\"http://www.w3.org/1999/xhtml\\\"><ul><li>Hypertension (since 2019-05-02)</li></ul></div>\"},\"entry\":[{\"reference\":\"urn:uuid:7b1d3f5a-9c2e-4b6d-8a0f-3e5c7a9b1d24\"}]},{\"title\":\"Allergies and Intolerances\",\"code\":{\"coding\":[{\"system\":\"http://loinc.org\",\"code\":\"48765-2\",\"display\":\"Allergies and adverse reactions Document\"}]},\"text\":{\"status\":\"generated\",\"div\":\"<div xmlns=\\\"http://www.w3.org/1999/xhtml\\\"><ul><li>Penicillin: anaphylaxis (high criticality)</li></ul></div>\"},\"entry\":[{\"reference\":\"urn:uuid:2e4a6c8b-0d1f-4e3a-b5c7-9f1b3d5e7a35\"}]},{\"title\":\"Medication Summary\",\"code\":{\"coding\":[{\"system\":\"http://loinc.org\",\"code\":\"10160-0\",\"display\":\"History of Medication use Narrative\"}]},\"text\":{\"status\":\"generated\",\"div\":\"<div xmlns=\\\"http://www.w3.org/1999/xhtml\\\"><ul><li>Amlodipine 5 mg tablet, 5 mg once daily (since 2019-05-10)</li></ul></div>\"},\"entry\":[{\"reference\":\"urn:uuid:9d3f5b7c-2a4e-4c6b-8d0a-5e7f9b1c3d46\"}]},{\"title\":\"Immunizations\",\"code\":{\"coding\":[{\"system\":\"http://loinc.org\",\"code\":\"11369-6\",\"display\":\"History of Immunization Narrative\"}]},\"text\":{\"status\":\"generated\",\"div\":\"<div xmlns=\\\"http://www.w3.org/1999/xhtml\\\"><ul><li>Influenza vaccine, 2025-10-15</li></ul></div>\"},\"entry\":[{\"reference\":\"urn:uuid:6c8e0a2d-5f7b-4d9c-a1e3-8b0c2e4a6d68\"}]}]}},{\"fullUrl\":\"urn:uuid:5f0c3b2a-8d41-4e6f-9a27-c1e3b5d7f901\",\"resource\":{\"resourceType\":\"Patient\",\"id\":\"pat-1\",\"text\":{\"status\":\"generated\",\"div\":\"<div xmlns=\\\"http://www.w3.org/1999/xhtml\\\">Alexandra Maria Example, born 1984-03-14</div>\"},\"identifier\":[{\"system\":\"urn:oid:1.2.246.21\",\"value\":\"140384-998A\"}],\"name\":[{\"use\":\"official\",\"family\":\"Example\",\"given\":[\"Alexandra\",\"Maria\"]}],\"gender\":\"female\",\"birthDate\":\"1984-03-14\",\"communication\":[{\"language\":{\"coding\":[{\"system\":\"urn:ietf:bcp:47\",\"code\":\"fi\"}]}}]}},{\"fullUrl\":\"urn:uuid:0a7e9c41-2b6d-4f83-a5c1-7d9e3f2b6a48\",\"resource\":{\"resourceType\":\"Organization\",\"id\":\"org-1\",\"name\":\"Example Hospital\",\"identifier\":[{\"system\":\"urn:ietf:rfc:3986\",\"value\":\"https://ips.hospital.example.com\"}],\"address\":[{\"city\":\"Helsinki\",\"country\":\"FI\"}]}},{\"fullUrl\":\"urn:uuid:7b1d3f5a-9c2e-4b6d-8a0f-3e5c7a9b1d24\",\"resource\":{\"resourceType\":\"Condition\",\"id\":\"cond-1\",\"clinicalStatus\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/condition-clinical\",\"code\":\"active\"}]},\"category\":[{\"coding\":[{\"system\":\"http://loinc.org\",\"code\":\"75326-9\",\"display\":\"Problem\"}]}],\"code\":{\"coding\":[{\"system\":\"http://snomed.info/sct\",\"code\":\"38341003\",\"display\":\"Hypertensive disorder, systemic arterial\"}]},\"subject\":{\"reference\":\"urn:uuid:5f0c3b2a-8d41-4e6f-9a27-c1e3b5d7f901\"},\"onsetDateTime\":\"2019-05-02\"}},{\"fullUrl\":\"urn:uuid:2e4a6c8b-0d1f-4e3a-b5c7-9f1b3d5e7a35\",\"resource\":{\"resourceType\":\"AllergyIntolerance\",\"id\":\"allergy-1\",\"clinicalStatus\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical\",\"code\":\"active\"}]},\"verificationStatus\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/allergyintolerance-verification\",\"code\":\"confirmed\"}]},\"type\":\"allergy\",\"category\":[\"medication\"],\"criticality\":\"high\",\"code\":{\"coding\":[{\"system\":\"http://snomed.info/sct\",\"code\":\"764146007\",\"display\":\"Penicillin\"}]},\"patient\":{\"reference\":\"urn:uuid:5f0c3b2a-8d41-4e6f-9a27-c1e3b5d7f901\"},\"reaction\":[{\"manifestation\":[{\"coding\":[{\"system\":\"http://snomed.info/sct\",\"code\":\"39579001\",\"display\":\"Anaphylaxis\"}]}],\"severity\":\"severe\"}]}},{\"fullUrl\":\"urn:uuid:9d3f5b7c-2a4e-4c6b-8d0a-5e7f9b1c3d46\",\"resource\":{\"resourceType\":\"MedicationStatement\",\"id\":\"medstat-1\",\"status\":\"active\",\"medicationReference\":{\"reference\":\"urn:uuid:4a6c8e0b-3d5f-4b7a-9c1e-6f8a0c2e4b57\"},\"subject\":{\"reference\":\"urn:uuid:5f0c3b2a-8d41-4e6f-9a27-c1e3b5d7f901\"},\"effectivePeriod\":{\"start\":\"2019-05-10\"},\"dosage\":[{\"text\":\"5 mg once daily\",\"timing\":{\"repeat\":{\"frequency\":1,\"period\":1,\"periodUnit\":\"d\"}},\"doseAndRate\":[{\"doseQuantity\":{\"value\":5,\"unit\":\"mg\",\"system\":\"http://unitsofmeasure.org\",\"code\":\"mg\"}}]}]}},{\"fullUrl\":\"urn:uuid:4a6c8e0b-3d5f-4b7a-9c1e-6f8a0c2e4b57\",\"resource\":{\"resourceType\":\"Medication\",\"id\":\"med-1\",\"code\":{\"coding\":[{\"system\":\"http://www.whocc.no/atc\",\"code\":\"C08CA01\",\"display\":\"amlodipine\"}],\"text\":\"Amlodipine 5 mg tablet\"}}},{\"fullUrl\":\"urn:uuid:6c8e0a2d-5f7b-4d9c-a1e3-8b0c2e4a6d68\",\"resource\":{\"resourceType\":\"Immunization\",\"id\":\"imm-1\",\"status\":\"completed\",\"vaccineCode\":{\"coding\":[{\"system\":\"http://www.whocc.no/atc\",\"code\":\"J07BB02\",\"display\":\"influenza, inactivated, split virus or surface antigen\"}],\"text\":\"Influenza vaccine\"},\"patient\":{\"reference\":\"urn:uuid:5f0c3b2a-8d41-4e6f-9a27-c1e3b5d7f901\"},\"occurrenceDateTime\":\"2025-10-15\"}}]}"
+    ]
+  }
+]

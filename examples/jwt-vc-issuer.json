@@ -1,0 +1,16 @@
+{
+  "issuer": "https://ips.hospital.example.com",
+  "jwks": {
+    "keys": [
+      {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "F0XZ4N_PEqlm2AWypw2yGQkgrjtX9-hc6hCLkSq121E",
+        "y": "PhBL9WS-dn_Yts6A2V5wpp6IEp_JmPuSRjBK4qE3Cv0",
+        "kid": "ips-signing-key-1",
+        "use": "sig",
+        "alg": "ES256"
+      }
+    ]
+  }
+}

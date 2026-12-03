@@ -34,6 +34,47 @@ Wallets that support SVG templates show the summary as a card drawn from [`templ
 
 Long titles and names wrap onto two lines in wallets that render HTML inside SVG (`foreignObject`). Other wallets show each on one line, cut off at the edge of the card. The IPS logo is embedded in the template, because SD-JWT VC allows placeholders only in text, and wallets may not load external images.
 
+## Example credential
+
+All of the example files are in [`examples/`](examples/). The patient is fictional.
+
+1. [`examples/fhir/ips-bundle.json`](examples/fhir/ips-bundle.json) is an IPS document from Example Hospital: problems (hypertension), allergies (penicillin, anaphylaxis), medication (amlodipine) and immunizations (influenza).
+2. [`patient-summary-claims.json`](examples/sd-jwt-vc/patient-summary-claims.json) is the credential's claims before signing, built from the IPS document as the [rulebook](#attestation-rulebook) specifies: one claim per section, `subject` and `fullData` as JSON strings, and the patient's name and date of birth.
+3. [`patient-summary.sd-jwt`](examples/sd-jwt-vc/patient-summary.sd-jwt) is the issued credential. Its JWT header ([`patient-summary-header.json`](examples/sd-jwt-vc/patient-summary-header.json)) names the issuer's key, and its payload ([`patient-summary-payload.json`](examples/sd-jwt-vc/patient-summary-payload.json)) keeps `iss`, `iat`, `exp`, `vct`, `vct#integrity` and `status` visible. Every other claim is a disclosure ([`patient-summary-disclosures.json`](examples/sd-jwt-vc/patient-summary-disclosures.json)), so the holder can share any section, any combination of sections, or `fullData`. You can paste it into [sdjwt.info](https://www.sdjwt.info/) to decode it.
+
+The credential isn't bound to a holder key (no `cnf`), so that a parent, a guardian or a companion can present it on the patient's behalf.
+
+Wallets and verifiers find the issuer's signing key at `https://ips.hospital.example.com/.well-known/jwt-vc-issuer` ([`jwt-vc-issuer.json`](examples/jwt-vc-issuer.json)). The rulebook requires issuers to be in an [OpenID Federation](https://openid.net/specs/openid-federation-1_0.html), which publishes the same key. The issuer advertises the credential in its OpenID4VCI metadata ([`openid-credential-issuer.json`](examples/openid-credential-issuer.json)) with a `dc+sd-jwt` configuration that names the `vct` and pins it with `vct#integrity`. The configuration has no `cryptographic_binding_methods_supported`, because the credential isn't key-bound.
+
+## Requesting a patient summary
+
+Verifiers ask for the credential over [OpenID4VP](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html) with a [DCQL](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#name-digital-credentials-query-l) query. To get the whole IPS document, ask for `fullData` only ([`dcql-query.json`](examples/dcql-query.json)):
+
+```json
+{
+  "credentials": [
+    {
+      "id": "ips",
+      "format": "dc+sd-jwt",
+      "meta": {
+        "vct_values": ["https://ips.digicredential.eu/credentials/1.0.0/PatientSummary.json"]
+      },
+      "claims": [{ "path": ["fullData"] }]
+    }
+  ]
+}
+```
+
+To get only what you need, ask for the sections by their LOINC codes. [`dcql-query-sections.json`](examples/dcql-query-sections.json) asks for the patient's name and date of birth, the date of the summary, allergies (`48765-2`) and medication (`10160-0`).
+
+## Regenerating the examples
+
+`scripts/generate_examples.py` builds the claims from `examples/fhir/ips-bundle.json`, signs them with a new ES256 key and rewrites the other example files. It needs `pip install cryptography`.
+
+```sh
+python3 scripts/generate_examples.py
+```
+
 ## Attestation rulebook
 
 A draft [Attestation Rulebook](rulebooks/patient-summary/0.1/rulebook-patient-summary.md) specifies the Patient Summary as an attestation type for EUDI Wallets: the claims and their disclosure rules, holder binding, the GDPR Article 9 legal basis when issuing and verifying, trust through OpenID Federation, validity, revocation and renewal. [`schema-meta.json`](rulebooks/patient-summary/0.1/schema-meta.json) is the matching record for a catalogue of attestations.

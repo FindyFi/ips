@@ -1,0 +1,5 @@
+{
+  "alg": "ES256",
+  "typ": "dc+sd-jwt",
+  "kid": "ips-signing-key-1"
+}
