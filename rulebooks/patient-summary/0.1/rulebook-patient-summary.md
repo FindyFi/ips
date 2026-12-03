@@ -44,7 +44,7 @@ This document uses the terminology of the [ARF], of [HL7 FHIR IPS] and of the [G
 
 The attestation carries an IPS document twice:
 
-- **Whole**, as the attribute `fullData`. A Relying Party that asks for `fullData` gets the IPS document exactly as the issuer produced it and can process it with any IPS-capable software.
+- **Whole**, as the attribute `fullData`: the IPS document serialised as a JSON string. A Relying Party that asks for `fullData` gets the IPS document byte for byte as the issuer produced it, and can pass it unchanged to any IPS-capable software or check a signature in `Bundle.signature`. A JSON object would be re-serialised by every party that handles it, which can change the order of members, the escaping of characters and the formatting of numbers. For the same reason, `subject`, the patient's `Patient` resource, is also a JSON string.
 - **Section by section**, as one section claim per IPS section. The name of a section claim is the LOINC code of the section. The holder can then disclose, for example, allergies and medication without problems or pregnancy history.
 
 The other attributes are elements of the IPS `Composition` (`subject`, `date`, `author`, `title`, `identifier`, `event`, `text`), so that a Relying Party can see who the summary is about, when it was made and by whom without asking for the health data. The patient's name and date of birth are also carried as the OpenID Connect attributes `name`, `given_name`, `family_name` and `birthdate`, which the EU PID also uses, so that a Relying Party can compare them with a PID.
@@ -61,14 +61,14 @@ A section claim is a JSON object with the following members, taken from the `Com
 | `entry` | The resources that `section.entry` refers to, and the resources they refer to in turn (such as `Medication` resources), as an array of Resource. The `Patient` and the authors are left out: they are in `subject` and `author`. |
 | `emptyReason` | `section.emptyReason` (CodeableConcept), if the section has no entries |
 
-References between resources keep the `fullUrl` values of the IPS document, so a Relying Party can resolve a reference to the patient against `subject` and other references within the section.
+References between resources keep the `fullUrl` values of the IPS document, so a Relying Party can resolve a reference to the patient against the parsed `subject` and other references within the section.
 
 ### 2.2 Mandatory attributes
 
 | Data Identifier | Definition | Data type | Example value |
 | --- | --- | --- | --- |
-| `fullData` | The whole IPS document. | Resource (`Bundle`) | `{"resourceType": "Bundle", "type": "document", …}` |
-| `subject` | The patient the summary is about (`Composition.subject`, resolved). | Resource (`Patient`) | `{"resourceType": "Patient", "name": [{"family": "Example", "given": ["Alexandra", "Maria"]}], "birthDate": "1984-03-14", …}` |
+| `fullData` | The whole IPS document, serialised as JSON ([FHIR JSON]) in UTF-8. Parsed, it SHALL be a FHIR `Bundle` that conforms to the IPS Bundle profile. | string | `"{\"resourceType\":\"Bundle\",\"type\":\"document\",…}"` |
+| `subject` | The patient the summary is about (`Composition.subject`, resolved), serialised as JSON ([FHIR JSON]) in UTF-8. Parsed, it SHALL be the FHIR `Patient` resource of `fullData`. | string | `"{\"resourceType\":\"Patient\",\"name\":[{\"family\":\"Example\",\"given\":[\"Alexandra\",\"Maria\"]}],\"birthDate\":\"1984-03-14\",…}"` |
 | `date` | When the summary was composed (`Composition.date`). | FHIR dateTime | `2026-11-20T09:30:00+02:00` |
 | `11450-4` | IPS Problems section. | section claim | `{"title": "Problems", "code": {…}, "text": {…}, "entry": [{"resourceType": "Condition", …}]}` |
 | `48765-2` | IPS Allergies and Intolerances section. | section claim | `{"title": "Allergies and Intolerances", …}` |
@@ -105,9 +105,9 @@ The three sections are the ones [HL7 FHIR IPS] requires. If the issuer has no in
 
 ### 2.4 Conditional attributes
 
-- For every section in `fullData`, the attestation SHALL contain the corresponding section claim, and it SHALL NOT contain section claims for sections that aren't in `fullData`. A section claim SHALL have the same content as the section and the resources in `fullData`.
-- `subject`, `date`, `author`, `title`, `identifier`, `event` and `text`, when present, SHALL have the same content as the corresponding elements of `fullData`.
-- `name`, `given_name`, `family_name` and `birthdate`, when present, SHALL match the official name and the birth date of `subject`. The issuer SHOULD include them whenever `subject` has a name and a birth date ([chapter 4](#4-attestation-usage)).
+- For every section in `fullData`, the attestation SHALL contain the corresponding section claim, and it SHALL NOT contain section claims for sections that aren't in `fullData`. A section claim SHALL have the same content as the section and the resources in `fullData`, once `fullData` is parsed.
+- `subject`, `date`, `author`, `title`, `identifier`, `event` and `text`, when present, SHALL have the same content as the corresponding elements of the parsed `fullData`.
+- `name`, `given_name`, `family_name` and `birthdate`, when present, SHALL match the official name and the birth date of the parsed `subject`. The issuer SHOULD include them whenever `subject` has a name and a birth date ([chapter 4](#4-attestation-usage)).
 - If a later version of [HL7 FHIR IPS] defines a section that this Rulebook doesn't list, the issuer MAY add it as a section claim named by its LOINC code, with the same structure and the same disclosure rules.
 
 ### 2.5 Mandatory metadata
@@ -115,7 +115,7 @@ The three sections are the ones [HL7 FHIR IPS] requires. If the issuer has no in
 | Data Identifier | Definition | Data type | Example value |
 | --- | --- | --- | --- |
 | `vct` | The attestation type, see [section 3.2](#32-sd-jwt-vc-based-encoding). | URI | `https://ips.digicredential.eu/credentials/1.0.0/PatientSummary.json` |
-| `vct#integrity` | Integrity hash of the type metadata ([W3C SRI]). | string | `sha256-KTQsW+ZExZ55iAJUs/4tdlXMZ3KDFuMiN+S0n2yLLVM=` |
+| `vct#integrity` | Integrity hash of the type metadata ([W3C SRI]). | string | `sha256-1f/hWWMaiO243SuuXOekBCkVlz+38aR5RHE5m6+w7T0=` |
 | `iss` | The issuer. It SHALL be the issuer's Entity Identifier in the federation of [chapter 6](#6-trust-anchors). | URI | `https://ips.hospital.example.com` |
 | `iat` | When the attestation was issued. | number (seconds since the epoch) | `1795075200` |
 
@@ -153,7 +153,7 @@ The Verifiable Credential Type is:
 https://ips.digicredential.eu/credentials/1.0.0/PatientSummary.json
 ```
 
-The URL is unique by construction (ARB_05), and the [Type Metadata][VCT] it resolves to doesn't change once version 1.0.0 is released: changes are published as a new version under a new URL. The type metadata's SHA-256 integrity value is `sha256-KTQsW+ZExZ55iAJUs/4tdlXMZ3KDFuMiN+S0n2yLLVM=`.
+The URL is unique by construction (ARB_05), and the [Type Metadata][VCT] it resolves to doesn't change once version 1.0.0 is released: changes are published as a new version under a new URL. The type metadata's SHA-256 integrity value is `sha256-1f/hWWMaiO243SuuXOekBCkVlz+38aR5RHE5m6+w7T0=`.
 
 Each attribute of chapter 2 is encoded as a top-level claim of the same name. Object and array attributes keep their FHIR JSON structure.
 
@@ -163,7 +163,7 @@ Following ARB_30:
 
 - `fullData`, every section claim, `subject`, `text`, `name`, `given_name`, `family_name` and `birthdate` SHALL be selectively disclosable, each as one disclosure. The holder can then disclose any single section, any combination of sections, or the whole summary, with or without their identity.
 - `title`, `date`, `author`, `identifier`, `event` and `jti` MAY be selectively disclosable. Making them disclosable is RECOMMENDED: `author` can reveal which clinic treats the patient, and `identifier` and `jti` let Relying Parties link presentations.
-- The members of a section claim and the entries in its `entry` array SHALL NOT be selectively disclosable on their own. A section is disclosed whole or not at all, so that a Relying Party can trust that a disclosed section is complete. For example, a medication list with one medicine left out could lead to a dangerous interaction. The same applies to `fullData` and `subject`.
+- The members of a section claim and the entries in its `entry` array SHALL NOT be selectively disclosable on their own. A section is disclosed whole or not at all, so that a Relying Party can trust that a disclosed section is complete. For example, a medication list with one medicine left out could lead to a dangerous interaction. `fullData` and `subject` are strings and have no parts that could be disclosed.
 - The metadata of sections 2.5 and 2.6, other than `jti`, SHALL NOT be selectively disclosable, as [SD-JWT VC] requires for `iss`, `nbf`, `exp`, `cnf`, `vct`, `vct#integrity` and `status`. The same applies to `iat`, `fed` and `category`.
 
 The type metadata expresses these rules with `"sd": "always"` and `"sd": "allowed"`.
@@ -194,8 +194,8 @@ Following ARB_06b, the following claim names are Private Names specific to this 
 
 | Data Identifier | Attribute identifier | Encoding format | Notes | Disclosable |
 | --- | --- | --- | --- | --- |
-| `fullData` | `fullData` | object | IPS document (`Bundle`) | MUST |
-| `subject` | `subject` | object | `Composition.subject` (`Patient`) | MUST |
+| `fullData` | `fullData` | string | IPS document (`Bundle`), serialised as JSON | MUST |
+| `subject` | `subject` | string | `Composition.subject` (`Patient`), serialised as JSON | MUST |
 | `text` | `text` | object | `Composition.text` | MUST |
 | `title` | `title` | string | `Composition.title` | MAY |
 | `date` | `date` | string | `Composition.date` | MAY |
@@ -215,7 +215,7 @@ The claims before signing, abridged, with the claims the issuer adds when signin
 ```json
 {
   "vct": "https://ips.digicredential.eu/credentials/1.0.0/PatientSummary.json",
-  "vct#integrity": "sha256-KTQsW+ZExZ55iAJUs/4tdlXMZ3KDFuMiN+S0n2yLLVM=",
+  "vct#integrity": "sha256-1f/hWWMaiO243SuuXOekBCkVlz+38aR5RHE5m6+w7T0=",
   "iss": "https://ips.hospital.example.com",
   "iat": 1795075200,
   "exp": 1952841600,
@@ -224,12 +224,7 @@ The claims before signing, abridged, with the claims the issuer adds when signin
   "given_name": "Alexandra Maria",
   "family_name": "Example",
   "birthdate": "1984-03-14",
-  "subject": {
-    "resourceType": "Patient",
-    "id": "pat-1",
-    "name": [{ "use": "official", "family": "Example", "given": ["Alexandra", "Maria"] }],
-    "birthDate": "1984-03-14"
-  },
+  "subject": "{\"resourceType\":\"Patient\",\"id\":\"pat-1\",\"name\":[{\"use\":\"official\",\"family\":\"Example\",\"given\":[\"Alexandra\",\"Maria\"]}],\"birthDate\":\"1984-03-14\"}",
   "title": "International Patient Summary",
   "date": "2026-11-20T09:30:00+02:00",
   "author": [{ "resourceType": "Organization", "name": "Example Hospital" }],
@@ -250,7 +245,7 @@ The claims before signing, abridged, with the claims the issuer adds when signin
   },
   "11450-4": { "title": "Problems", "…": "…" },
   "10160-0": { "title": "Medication Summary", "…": "…" },
-  "fullData": { "resourceType": "Bundle", "type": "document", "entry": ["…"] }
+  "fullData": "{\"resourceType\":\"Bundle\",\"type\":\"document\",\"entry\":[…]}"
 }
 ```
 
@@ -439,6 +434,7 @@ This holds for wallets as generic tools. A wallet or a wallet feature that inter
 | [EC TS11] | [EC TS11, Specification of interfaces and formats for the catalogue of attributes and the catalogue of attestations](https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts11-interfaces-and-formats-for-catalogue-of-attributes-and-catalogue-of-schemes.md) |
 | [ETSI TS 119 472-1] | ETSI TS 119 472-1, Profiles for Electronic Attestation of Attributes; Part 1: General requirements |
 | [HL7 FHIR IPS] | [HL7 FHIR International Patient Summary Implementation Guide](https://hl7.org/fhir/uv/ips/) |
+| [FHIR JSON] | [HL7 FHIR R4, JSON Representation of Resources](https://hl7.org/fhir/R4/json.html) |
 | [ISO 27269] | ISO 27269:2021, Health informatics — International patient summary |
 | [eHN Patient Summary Guideline] | [eHealth Network, Guideline on the electronic exchange of health data under Cross-Border Directive 2011/24/EU: Patient Summary](https://health.ec.europa.eu/publications/ehn-guideline-patient-summary_en) |
 | [VCT] | [Patient Summary SD-JWT VC Type Metadata, 1.0.0](https://ips.digicredential.eu/credentials/1.0.0/PatientSummary.json) |
@@ -474,6 +470,7 @@ Questions to resolve before version 1.0:
 [MDCG 2019-11]: https://health.ec.europa.eu/medical-devices-sector/new-regulations/guidance-mdcg-endorsed-documents-and-other-guidance_en
 [EC TS11]: https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts11-interfaces-and-formats-for-catalogue-of-attributes-and-catalogue-of-schemes.md
 [HL7 FHIR IPS]: https://hl7.org/fhir/uv/ips/
+[FHIR JSON]: https://hl7.org/fhir/R4/json.html
 [eHN Patient Summary Guideline]: https://health.ec.europa.eu/publications/ehn-guideline-patient-summary_en
 [VCT]: https://ips.digicredential.eu/credentials/1.0.0/PatientSummary.json
 [SD-JWT VC]: https://datatracker.ietf.org/doc/draft-ietf-oauth-sd-jwt-vc/

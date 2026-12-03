@@ -12,9 +12,9 @@ Wallets fetch the type metadata from that URL. It gives the credential's name, c
 
 | Claim | Content | Selectively disclosable |
 | --- | --- | --- |
-| `fullData` | The whole IPS document (FHIR `Bundle`), mandatory | always |
+| `fullData` | The whole IPS document (FHIR `Bundle`) as a JSON string, so it arrives byte for byte as issued, mandatory | always |
 | `11450-4`, `48765-2`, `10160-0`, … | One claim per IPS section, named by the section's LOINC code: the section's title, code, narrative and the resources of its entries. Problems, allergies and medication are mandatory. | always, each section as a whole |
-| `subject` | The FHIR `Patient` resource, mandatory | always |
+| `subject` | The FHIR `Patient` resource as a JSON string, mandatory | always |
 | `name`, `given_name`, `family_name`, `birthdate` | The patient's name and date of birth, as in OpenID Connect and the EU PID | always |
 | `date` | When the summary was composed, mandatory | allowed |
 | `title`, `author`, `identifier`, `event`, `text` | Elements of the IPS `Composition` | allowed (`text`: always) |
